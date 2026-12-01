@@ -160,13 +160,14 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;width:max-content;text-align:center;font-weight:600;display:none;z-index:60;max-width:90vw}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.about,.faqw,.contact{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px}}
 @media(max-width:600px){.links{display:none}.stack{height:360px}.seal{width:96px;height:96px;font-size:12px;right:0}.stats{gap:20px}}
+[hidden]{display:none!important}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#top">আল-আমিন প্রশ্নব্যাংক</a>
 <div class="links"><a href="#free">ফ্রি প্রশ্ন</a><a href="#premium">প্রিমিয়াম</a><a href="#videos">ভিডিও</a><a href="#about">পরিচিতি</a><a href="#gallery">গ্যালারি</a><a href="#awards">অ্যাওয়ার্ড</a><a href="#faq">প্রশ্নোত্তর</a><a href="#contact">যোগাযোগ</a></div>
-<a class="btn" href="#premium">প্রশ্ন কিনুন</a>
+<button class="btn ghost" type="button" id="acctBtn">লগইন</button><a class="btn" href="#premium">প্রশ্ন কিনুন</a>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap hero">
@@ -194,7 +195,7 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </div></section>
 
 <section class="band" id="premium"><div class="wrap">
-<div class="head"><div><h2>প্রিমিয়াম প্রশ্ন</h2></div><p class="mute">আমার নিজের তৈরি সাজেশন ও মডেল টেস্ট। বিকাশে পেমেন্ট করুন, যাচাই করে হোয়াটসঅ্যাপে আনলক কোড পাঠাব। "কোড দিন" বাটনে কোডটি দিলেই প্রশ্ন খুলে যাবে।</p></div>
+<div class="head"><div><h2>প্রিমিয়াম প্রশ্ন</h2></div><p class="mute">আমার নিজের তৈরি সাজেশন ও মডেল টেস্ট। লগইন করে বিকাশে পেমেন্ট করুন, TrxID জমা দিন। অনুমোদন হলেই প্রশ্নটি আপনার একাউন্টে নিজে থেকে খুলে যাবে।</p></div>
 <div class="grid" id="premGrid"></div>
 <div class="viewer" id="premView"></div>
 <p class="note">পেমেন্ট: বিকাশ Send Money, নম্বর 01788266852 (পার্সোনাল)।</p>
@@ -276,7 +277,7 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 <label for="trx">ট্রানজেকশন আইডি (TrxID)</label><input id="trx" placeholder="যেমন 8N7A6D5C4B" autocapitalize="characters">
 <div class="err" id="dErr"></div>
 <div class="cta" style="margin-top:8px"><button class="btn" type="button" id="dPay">হোয়াটসঅ্যাপে পাঠান</button><button class="btn ghost" type="button" id="dCancel">বাতিল</button></div>
-<p class="note">পেমেন্ট যাচাই করে প্রশ্ন বা আনলক কোড হোয়াটসঅ্যাপে পাঠিয়ে দেওয়া হবে। সাধারণত কয়েক ঘণ্টার মধ্যে।</p>
+<p class="note" id="dNote">পেমেন্ট যাচাই করে প্রশ্ন বা আনলক কোড হোয়াটসঅ্যাপে পাঠিয়ে দেওয়া হবে। সাধারণত কয়েক ঘণ্টার মধ্যে।</p>
 </div></div>
 <div class="dlg" id="dlg2" role="dialog" aria-modal="true" aria-labelledby="kTitle"><div class="box">
 <h3 id="kTitle">আনলক কোড দিন</h3>
@@ -285,6 +286,27 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 <div class="err" id="kErr"></div>
 <div class="cta" style="margin-top:8px"><button class="btn" type="button" id="kGo">প্রশ্ন খুলুন</button><button class="btn ghost" type="button" id="kCancel">বাতিল</button></div>
 <p class="note">কোড না থাকলে আগে বিকাশে পেমেন্ট করে হোয়াটসঅ্যাপে TrxID পাঠান।</p>
+</div></div>
+<div class="dlg" id="dlgA" role="dialog" aria-modal="true" aria-labelledby="aTitle"><div class="box">
+<div id="aIn">
+<h3 id="aTitle">লগইন</h3>
+<p class="mute small" id="aWhy" style="margin-top:6px">একাউন্টে লগইন করলে কেনা প্রশ্ন যেকোনো ডিভাইসে পড়তে পারবেন।</p>
+<div class="tabs" role="tablist" style="margin-top:12px"><button class="tab" type="button" role="tab" aria-selected="true" data-m="in">লগইন</button><button class="tab" type="button" role="tab" aria-selected="false" data-m="up">নতুন একাউন্ট</button></div>
+<button class="btn ghost" type="button" id="aGoogle" style="width:100%;justify-content:center;margin-top:14px">Google দিয়ে চালিয়ে যান</button>
+<p class="mute small" style="text-align:center;margin:10px 0 0">অথবা ইমেইল দিয়ে</p>
+<div id="aUpF" hidden><label for="aName">আপনার নাম</label><input id="aName" autocomplete="name"><label for="aPhone">মোবাইল নম্বর</label><input id="aPhone" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel"></div>
+<label for="aEmail">ইমেইল</label><input id="aEmail" type="email" autocomplete="email" placeholder="you@example.com">
+<label for="aPass">পাসওয়ার্ড</label><input id="aPass" type="password" autocomplete="current-password" placeholder="কমপক্ষে ৬ অক্ষর">
+<div class="err" id="aErr"></div>
+<div class="cta" style="margin-top:8px"><button class="btn" type="button" id="aGo">লগইন</button><button class="btn ghost" type="button" id="aCancel">বাতিল</button></div>
+<p class="note"><a href="#" id="aForgot">পাসওয়ার্ড ভুলে গেছেন?</a> · এক সময়ে একটি ডিভাইসেই লগইন থাকবে। নতুন ডিভাইসে লগইন করলে আগেরটি থেকে নিজে থেকে লগআউট হয়ে যাবে।</p>
+</div>
+<div id="aMe" hidden>
+<h3>আমার একাউন্ট</h3>
+<p class="mute small" id="aInfo" style="margin-top:6px"></p>
+<div id="aList" class="small" style="margin-top:12px"></div>
+<div class="cta" style="margin-top:14px"><a class="btn" href="#premium" id="aShop">প্রশ্ন দেখুন</a><button class="btn ghost" type="button" id="aOut">লগআউট</button></div>
+</div>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -314,7 +336,7 @@ $('freeGrid').addEventListener('click',e=>{const b=e.target.closest('[data-v]');
 $('freeView').addEventListener('click',e=>{if(e.target.id==='closeFree')$('freeView').classList.remove('show')});
 const U={};const nm=c=>c.toUpperCase().replace(/[^A-Z0-9]/g,'');const ub=x=>Uint8Array.from(atob(x),c=>c.charCodeAt(0));
 async function dec(p,code){const km=await crypto.subtle.importKey('raw',new TextEncoder().encode(nm(code)),'PBKDF2',false,['deriveKey']);const k=await crypto.subtle.deriveKey({name:'PBKDF2',salt:ub(p.e.s),iterations:150000,hash:'SHA-256'},km,{name:'AES-GCM',length:256},false,['decrypt']);return new TextDecoder().decode(await crypto.subtle.decrypt({name:'AES-GCM',iv:ub(p.e.i)},k,ub(p.e.c)))}
-function drawPrem(){$('premGrid').innerHTML=prem.map(p=>{const o=!!U[p.id];return '<div class="card lock'+(o?' open':'')+'"><div class="row"><span class="tag">'+(o?'আনলক হয়েছে':'লক করা')+'</span><span class="price">৳'+bn(p.p)+'</span></div><h3>'+p.t+'</h3><p class="mute small">'+p.d+'</p>'+(o?'':'<p class="blur">১. প্রথম প্রশ্ন এখানে দেখা যাবে... ২. দ্বিতীয় প্রশ্ন...</p>')+'<div class="acts">'+(o?'<button class="btn" data-o="'+p.id+'">প্রশ্ন পড়ুন</button>':'<button class="btn buy" data-b="'+p.id+'">৳'+bn(p.p)+' দিয়ে কিনুন</button><button class="btn ghost" data-c="'+p.id+'">কোড দিন</button>')+'</div></div>'}).join('')}
+function drawPrem(){$('premGrid').innerHTML=prem.map(p=>{const o=!!U[p.id],w=!o&&!!(window.ACC&&ACC.pending&&ACC.pending.has(p.id));return '<div class="card lock'+(o?' open':'')+'"><div class="row"><span class="tag">'+(o?'আনলক হয়েছে':w?'অনুমোদনের অপেক্ষায়':'লক করা')+'</span><span class="price">৳'+bn(p.p)+'</span></div><h3>'+p.t+'</h3><p class="mute small">'+p.d+'</p>'+(o?'':'<p class="blur">১. প্রথম প্রশ্ন এখানে দেখা যাবে... ২. দ্বিতীয় প্রশ্ন...</p>')+'<div class="acts">'+(o?'<button class="btn" data-o="'+p.id+'">প্রশ্ন পড়ুন</button>':(w?'<button class="btn buy" disabled>যাচাই হচ্ছে...</button>':'<button class="btn buy" data-b="'+p.id+'">৳'+bn(p.p)+' দিয়ে কিনুন</button>')+'<button class="btn ghost" data-c="'+p.id+'">কোড দিন</button>')+'</div></div>'}).join('')}
 function showPrem(p){const v=$('premView');v.innerHTML='<div class="row" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>'+p.t+'</h3><button class="btn ghost" id="closePrem">বন্ধ করুন</button></div>'+U[p.id];v.classList.add('show');v.scrollIntoView({behavior:'smooth',block:'nearest'})}
 $('premView').addEventListener('click',e=>{if(e.target.id==='closePrem')$('premView').classList.remove('show')});
 (async()=>{for(const p of prem){let c=null;try{c=localStorage.getItem('pc_'+p.id)}catch(e){}if(c){try{U[p.id]=await dec(p,c)}catch(e){}}}drawPrem()})();
@@ -323,9 +345,10 @@ $('premGrid').addEventListener('click',e=>{const o=e.target.closest('[data-o]'),
 if(o){showPrem(prem.find(p=>p.id===o.dataset.o));return}
 if(k){cur=prem.find(p=>p.id===k.dataset.c);$('kInfo').textContent=cur.t;$('kErr').textContent='';$('ucode').value='';$('dlg2').classList.add('show');$('ucode').focus();return}
 const b=e.target.closest('[data-b]');if(!b)return;
-cur=prem.find(p=>p.id===b.dataset.b);$('dInfo').textContent=cur.t+' · ৳'+bn(cur.p);$('bkAmt').textContent='৳'+bn(cur.p);$('dErr').textContent='';$('phone').value='';$('trx').value='';$('dlg').classList.add('show');$('phone').focus()});
+cur=prem.find(p=>p.id===b.dataset.b);const A=window.ACC;if(A&&A.ready&&!A.user){const c=cur;A.need(()=>{cur=c;if(!A.owned.has(c.id)&&!A.pending.has(c.id))openPay()},'প্রশ্ন কিনতে আগে লগইন করুন বা নতুন একাউন্ট খুলুন। অনুমোদনের পর প্রশ্নটি এই একাউন্টে খুলে যাবে।');return}openPay()});
+function openPay(){const a=!!(window.ACC&&ACC.user);$('dInfo').textContent=cur.t+' · ৳'+bn(cur.p);$('bkAmt').textContent='৳'+bn(cur.p);$('dErr').textContent='';$('phone').value='';$('trx').value='';$('dPay').textContent=a?'জমা দিন':'হোয়াটসঅ্যাপে পাঠান';$('dNote').textContent=a?'TrxID জমা দিলে অ্যাডমিন যাচাই করবেন। অনুমোদন হলেই প্রশ্নটি আপনার একাউন্টে নিজে থেকে খুলে যাবে।':'পেমেন্ট যাচাই করে প্রশ্ন বা আনলক কোড হোয়াটসঅ্যাপে পাঠিয়ে দেওয়া হবে। সাধারণত কয়েক ঘণ্টার মধ্যে।';$('dlg').classList.add('show');$('phone').focus()}
 $('bkCopy').addEventListener('click',()=>{const ok=()=>toast('বিকাশ নম্বর কপি হয়েছে');if(navigator.clipboard)navigator.clipboard.writeText(BK).then(ok,()=>toast('নম্বর: '+BK));else toast('নম্বর: '+BK)});
-const close=()=>{$('dlg').classList.remove('show');$('dlg2').classList.remove('show')};
+const close=()=>{$('dlg').classList.remove('show');$('dlg2').classList.remove('show');$('dlgA').classList.remove('show')};
 $('kCancel').addEventListener('click',close);
 $('dlg2').addEventListener('click',e=>{if(e.target.id==='dlg2')close()});
 $('ucode').addEventListener('keydown',e=>{if(e.key==='Enter')$('kGo').click()});
@@ -337,9 +360,10 @@ b.disabled=false;b.textContent='প্রশ্ন খুলুন'});
 $('dCancel').addEventListener('click',close);
 $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-$('dPay').addEventListener('click',()=>{const ph=$('phone').value.trim(),t=$('trx').value.trim().toUpperCase();
+$('dPay').addEventListener('click',async()=>{const ph=$('phone').value.trim(),t=$('trx').value.trim().toUpperCase();
 if(!/^01\d{9}$/.test(ph)){$('dErr').textContent='সঠিক ১১ সংখ্যার বিকাশ নম্বর দিন (01 দিয়ে শুরু)।';return}
 if(!/^[A-Z0-9]{8,12}$/.test(t)){$('dErr').textContent='সঠিক ট্রানজেকশন আইডি দিন (৮-১২ অক্ষর, শুধু ইংরেজি অক্ষর ও সংখ্যা)।';return}
+if(window.ACC&&ACC.user){const b=$('dPay');b.disabled=true;b.textContent='জমা হচ্ছে...';try{await ACC.order(cur,ph,t);close();toast('ধন্যবাদ! অনুমোদন হলেই প্রশ্নটি আপনার একাউন্টে খুলে যাবে।')}catch(e){console.warn(e);$('dErr').textContent='জমা দেওয়া যায়নি। আবার লগইন করে চেষ্টা করুন।'}b.disabled=false;b.textContent='জমা দিন';return}
 const msg='আসসালামু আলাইকুম। আমি বিকাশে পেমেন্ট করেছি।\nপ্রশ্ন: '+cur.t+'\nটাকা: '+cur.p+'\nযে নম্বর থেকে: '+ph+'\nTrxID: '+t;
 window.open('https://wa.me/88'+BK+'?text='+encodeURIComponent(msg),'_blank');
 close();toast('ধন্যবাদ! পেমেন্ট যাচাই করে হোয়াটসঅ্যাপে আনলক কোড পাঠানো হবে।')});
@@ -362,7 +386,7 @@ const medal=i=>'<svg class="medal" viewBox="0 0 64 64"><path d="M20 2h10l6 20h-1
 $('awGrid').innerHTML=awards.map((a,i)=>'<div class="award">'+medal(i)+'<div><div class="who">'+a[0]+'</div><div class="mute small">'+a[1]+'</div><div class="small">'+a[2]+'</div></div></div>').join('');
 const revs=[['এসএসসি পরীক্ষার্থী','সাজেশনের প্রায় সব প্রশ্ন কমন পেয়েছি। গণিতের সমাধানের কৌশলগুলো খুব কাজে লেগেছে।'],['অভিভাবক','ছেলের প্রস্তুতি নিয়ে চিন্তায় ছিলাম। মডেল টেস্টগুলো দিয়ে ও অনেক আত্মবিশ্বাস পেয়েছে।'],['এইচএসসি পরীক্ষার্থী','বিগত বছরের প্রশ্ন এক জায়গায় পেয়ে অনেক সময় বেঁচেছে। ভিডিও ক্লাসগুলোও সহজ ভাষায়।']];
 $('revGrid').innerHTML=revs.map((r,i)=>'<div class="rev rv"><div class="stars" aria-label="৫ এর মধ্যে ৫">★★★★★</div><p>'+r[1]+'</p><div class="who"><span class="av">'+'রনশ'[i]+'</span><span class="mute small">'+r[0]+'</span></div></div>').join('');
-const faqs=[['পেমেন্ট কীভাবে করব?','বিকাশ Send Money দিয়ে 01788266852 নম্বরে। প্রশ্নের কার্ডে "কিনুন" বাটনে চাপলে সব ধাপ দেখাবে।'],['পেমেন্টের পর প্রশ্ন কীভাবে পাব?','TrxID হোয়াটসঅ্যাপে পাঠান। পেমেন্ট যাচাই করে একটি আনলক কোড পাঠানো হবে। প্রশ্নের কার্ডে "কোড দিন" চেপে কোডটি লিখলেই প্রশ্ন খুলে যাবে।'],['একবার খুললে পরে আবার দেখা যাবে?','হ্যাঁ, একই ফোন বা ব্রাউজারে খোলা থাকবে। অন্য ফোনে একই কোড আবার দিলেই খুলবে।'],['অন্য কোনো মাধ্যমে দেওয়া যাবে?','এখন শুধু বিকাশ Send Money নেওয়া হয়।'],['ফ্রি প্রশ্নের জন্য কি একাউন্ট লাগবে?','না, বছরভিত্তিক ফ্রি প্রশ্ন কোনো রেজিস্ট্রেশন ছাড়াই পড়া যায়।'],['কোনো সমস্যা হলে কাকে জানাব?','নিচের ফর্মে বা হোয়াটসঅ্যাপে মেসেজ দিন।']];
+const faqs=[['পেমেন্ট কীভাবে করব?','বিকাশ Send Money দিয়ে 01788266852 নম্বরে। প্রশ্নের কার্ডে "কিনুন" বাটনে চাপলে সব ধাপ দেখাবে।'],['পেমেন্টের পর প্রশ্ন কীভাবে পাব?','লগইন করে "কিনুন" চাপুন, বিকাশ নম্বর ও TrxID জমা দিন। অ্যাডমিন পেমেন্ট যাচাই করে অনুমোদন দিলেই প্রশ্নটি আপনার একাউন্টে নিজে থেকে খুলে যাবে।'],['একবার খুললে পরে আবার দেখা যাবে?','হ্যাঁ, একই একাউন্টে লগইন করলে যেকোনো ডিভাইসে দেখা যাবে। তবে এক সময়ে একটি ডিভাইসেই লগইন থাকে। নতুন ডিভাইসে লগইন করলে আগেরটি থেকে নিজে থেকে লগআউট হয়ে যায়।'],['আনলক কোড পেয়েছি, কী করব?','প্রশ্নের কার্ডে "কোড দিন" চেপে কোডটি লিখুন, প্রশ্ন খুলে যাবে।'],['অন্য কোনো মাধ্যমে দেওয়া যাবে?','এখন শুধু বিকাশ Send Money নেওয়া হয়।'],['ফ্রি প্রশ্নের জন্য কি একাউন্ট লাগবে?','না, বছরভিত্তিক ফ্রি প্রশ্ন কোনো রেজিস্ট্রেশন ছাড়াই পড়া যায়।'],['কোনো সমস্যা হলে কাকে জানাব?','নিচের ফর্মে বা হোয়াটসঅ্যাপে মেসেজ দিন।']];
 $('faqList').innerHTML=faqs.map((f,i)=>'<details'+(i===0?' open':'')+'><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
 $('aboutPhoto').src=$('mePhoto').src;
 $('cform').addEventListener('submit',e=>{e.preventDefault();const n=$('cName').value.trim(),ph=$('cPhone').value.trim(),m=$('cMsg').value.trim();
@@ -375,6 +399,7 @@ document.querySelectorAll('.card,.vid,.cert,.award,.gal figure,.head').forEach(e
 const io='IntersectionObserver' in window?new IntersectionObserver(es=>es.forEach(x=>{if(x.isIntersecting){x.target.classList.add('in');io.unobserve(x.target)}}),{rootMargin:'0px 0px -40px 0px'}):null;
 if(io){document.documentElement.classList.add('js');document.querySelectorAll('.rv').forEach(e=>io.observe(e))}
 drawYears();drawGal();
+window.SITE={bn,prem,U,drawPrem,showPrem,toast,close};
 (function(){const d=document.documentElement,w=$('thm'),btn=$('thmBtn');
 function sync(){const t=d.dataset.theme||'dark',c=d.dataset.accent||'gold';w.querySelectorAll('[data-t]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));w.querySelectorAll('[data-c]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.c===c))}
 function save(){try{localStorage.setItem('thm',d.dataset.theme||'dark');localStorage.setItem('acc',d.dataset.accent||'gold')}catch(e){}}
@@ -385,6 +410,68 @@ document.addEventListener('click',e=>{if(!w.contains(e.target)){w.classList.remo
 document.addEventListener('keydown',e=>{if(e.key==='Escape'&&w.classList.contains('open')){w.classList.remove('open');btn.setAttribute('aria-expanded',false);btn.focus()}});
 sync()})();
 }
+</script>
+<script type="module">
+const B='https://www.gstatic.com/firebasejs/13.4.0/';
+const S=window.SITE,$=id=>document.getElementById(id),bn=S.bn;
+const cfg={apiKey:"AIzaSyDuIVtB2bxEy9l5NHM9pOc9l6ZgUkxfvvc",authDomain:"alamin-website.firebaseapp.com",projectId:"alamin-website",storageBucket:"alamin-website.firebasestorage.app",messagingSenderId:"869998696693",appId:"1:869998696693:web:aeb69ef49d2177fdf94dbc"};
+const E={'auth/invalid-credential':'ইমেইল বা পাসওয়ার্ড ভুল।','auth/wrong-password':'পাসওয়ার্ড ভুল।','auth/user-not-found':'এই ইমেইলে কোনো একাউন্ট নেই।','auth/email-already-in-use':'এই ইমেইলে আগেই একাউন্ট আছে। "লগইন" ট্যাবে যান।','auth/weak-password':'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।','auth/invalid-email':'সঠিক ইমেইল দিন।','auth/too-many-requests':'অনেকবার চেষ্টা হয়েছে। কিছুক্ষণ পরে আবার চেষ্টা করুন।','auth/popup-closed-by-user':'Google লগইন বন্ধ করা হয়েছে।','auth/network-request-failed':'ইন্টারনেট সংযোগ দেখুন।','permission-denied':'অনুমতি নেই। আবার লগইন করুন।'};
+const em=e=>E[e&&e.code]||'কিছু একটা সমস্যা হয়েছে। আবার চেষ্টা করুন।';
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+try{
+const [{initializeApp},A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+const app=initializeApp(cfg),auth=A.getAuth(app),db=F.getFirestore(app);
+if(window.FB_EMU){A.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080);window.__fb={auth,A,F,db}}
+const ACC=window.ACC={user:null,pending:new Set(),owned:new Set(),after:null};
+let mode='in',fresh=null,unsubs=[],myAt=0,profile=null;
+const accU=new Set();
+function setMode(m){mode=m;document.querySelectorAll('#dlgA [data-m]').forEach(b=>b.setAttribute('aria-selected',b.dataset.m===m));$('aUpF').hidden=m!=='up';$('aGo').textContent=m==='up'?'একাউন্ট খুলুন':'লগইন';$('aPass').autocomplete=m==='up'?'new-password':'current-password';$('aErr').textContent=''}
+function openA(why){$('aIn').hidden=!!ACC.user;$('aMe').hidden=!ACC.user;if(!ACC.user){setMode(mode);$('aWhy').textContent=why||'একাউন্টে লগইন করলে কেনা প্রশ্ন যেকোনো ডিভাইসে পড়তে পারবেন।'}else drawMe();$('dlgA').classList.add('show')}
+ACC.need=(fn,why)=>{ACC.after=fn;openA(why)};
+function drawMe(){const u=ACC.user;if(!u)return;$('aInfo').textContent=(profile&&profile.name||u.displayName||'')+' · '+(u.email||'');
+const own=S.prem.filter(p=>ACC.owned.has(p.id)),pen=S.prem.filter(p=>ACC.pending.has(p.id)&&!ACC.owned.has(p.id));
+$('aList').innerHTML=(own.length?'<b>কেনা প্রশ্ন</b><ul>'+own.map(p=>'<li>'+esc(p.t)+'</li>').join('')+'</ul>':'<p class="mute">এখনো কোনো প্রশ্ন কেনা হয়নি।</p>')+(pen.length?'<b>অনুমোদনের অপেক্ষায়</b><ul>'+pen.map(p=>'<li>'+esc(p.t)+'</li>').join('')+'</ul>':'')}
+function btn(){const b=$('acctBtn');if(ACC.user){const n=(profile&&profile.name||ACC.user.displayName||'আমার একাউন্ট').split(' ')[0];b.textContent=n;b.title='আমার একাউন্ট'}else{b.textContent='লগইন';b.title=''}}
+$('acctBtn').addEventListener('click',()=>openA());
+document.querySelectorAll('#dlgA [data-m]').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.m)));
+$('aCancel').addEventListener('click',S.close);
+$('dlgA').addEventListener('click',e=>{if(e.target.id==='dlgA')S.close()});
+$('aShop').addEventListener('click',S.close);
+$('aPass').addEventListener('keydown',e=>{if(e.key==='Enter')$('aGo').click()});
+function busy(b,on,t){b.disabled=on;if(t)b.textContent=t}
+$('aGoogle').addEventListener('click',async()=>{$('aErr').textContent='';fresh={};try{await A.signInWithPopup(auth,new A.GoogleAuthProvider())}catch(e){fresh=null;$('aErr').textContent=em(e)}});
+$('aGo').addEventListener('click',async()=>{const b=$('aGo'),em1=$('aEmail').value.trim(),pw=$('aPass').value;$('aErr').textContent='';
+if(!/^\S+@\S+\.\S+$/.test(em1)){$('aErr').textContent='সঠিক ইমেইল দিন।';return}
+if(pw.length<6){$('aErr').textContent='পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের দিন।';return}
+let name='',phone='';if(mode==='up'){name=$('aName').value.trim();phone=$('aPhone').value.trim();
+if(name.length<2){$('aErr').textContent='আপনার নাম লিখুন।';return}
+if(!/^01\d{9}$/.test(phone)){$('aErr').textContent='সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন।';return}}
+const old=b.textContent;busy(b,true,'অপেক্ষা করুন...');fresh={name,phone};
+try{if(mode==='up'){const c=await A.createUserWithEmailAndPassword(auth,em1,pw);await A.updateProfile(c.user,{displayName:name})}else await A.signInWithEmailAndPassword(auth,em1,pw)}
+catch(e){fresh=null;$('aErr').textContent=em(e)}busy(b,false,old)});
+$('aForgot').addEventListener('click',async e=>{e.preventDefault();const m=$('aEmail').value.trim();if(!/^\S+@\S+\.\S+$/.test(m)){$('aErr').textContent='আগে উপরে আপনার ইমেইল লিখুন, তারপর এখানে চাপুন।';return}
+try{await A.sendPasswordResetEmail(auth,m);$('aErr').textContent='';S.toast('পাসওয়ার্ড বদলানোর লিংক ইমেইলে পাঠানো হয়েছে।')}catch(er){$('aErr').textContent=em(er)}});
+$('aOut').addEventListener('click',async()=>{await A.signOut(auth);S.close();S.toast('লগআউট হয়েছে।')});
+function clearAcc(){unsubs.forEach(f=>f());unsubs=[];accU.forEach(id=>delete S.U[id]);accU.clear();ACC.owned.clear();ACC.pending.clear();profile=null;S.drawPrem()}
+async function loadItem(id){if(S.U[id]&&!accU.has(id))return;try{const d=await F.getDoc(F.doc(db,'premium',id));if(d.exists()){S.U[id]=d.data().html||'';accU.add(id);S.drawPrem()}}catch(e){console.warn(e)}}
+function watch(u){const uref=F.doc(db,'users',u.uid);
+unsubs.push(F.onSnapshot(uref,s=>{if(!s.exists())return;profile=s.data();btn();if(Number(profile.at)!==myAt&&ACC.user){kick()}}));
+unsubs.push(F.onSnapshot(F.doc(db,'grants',u.uid),s=>{const it=s.exists()?(s.data().items||[]):[];ACC.owned=new Set(it);it.forEach(loadItem);S.drawPrem();drawMe()},e=>console.warn(e)));
+unsubs.push(F.onSnapshot(F.query(F.collection(db,'orders'),F.where('uid','==',u.uid)),s=>{ACC.pending=new Set(s.docs.map(d=>d.data()).filter(o=>o.status==='pending').map(o=>o.pid));S.drawPrem();drawMe()},e=>console.warn(e)))}
+async function kick(){ACC.user=null;clearAcc();try{await A.signOut(auth)}catch(e){}S.toast('অন্য একটি ডিভাইসে আপনার একাউন্টে লগইন হয়েছে, তাই এখান থেকে লগআউট করা হলো।')}
+A.onAuthStateChanged(auth,async u=>{clearAcc();ACC.user=null;btn();if(!u){return}
+try{myAt=Number((await u.getIdTokenResult()).claims.auth_time);const uref=F.doc(db,'users',u.uid);const s=await F.getDoc(uref);const old=s.exists()?s.data():{};
+if(fresh||!s.exists()){const f=fresh||{};const data={name:(f.name||old.name||u.displayName||'').slice(0,80),phone:(f.phone||old.phone||'').slice(0,15),email:u.email||'',at:myAt};
+if(s.exists()&&Number(old.at)>myAt){fresh=null;await kick();return}
+await F.setDoc(uref,data);profile=data}
+else{profile=old;if(Number(old.at)!==myAt){await kick();return}}
+fresh=null;ACC.user=u;btn();watch(u);
+if($('dlgA').classList.contains('show')){S.close();S.toast('স্বাগতম, '+(profile.name||'')+'!')}
+if(ACC.after){const f=ACC.after;ACC.after=null;f()}}
+catch(e){console.warn(e);fresh=null;S.toast(em(e))}});
+ACC.order=async(p,sender,trx)=>{const u=ACC.user;await F.addDoc(F.collection(db,'orders'),{uid:u.uid,pid:p.id,title:p.t,amount:p.p,sender,trx,name:(profile&&profile.name)||u.displayName||'',phone:(profile&&profile.phone)||'',email:u.email||'',status:'pending',created:F.serverTimestamp()});ACC.pending.add(p.id);S.drawPrem()};
+ACC.ready=true;btn();
+}catch(e){console.warn('account mode off',e);const b=$('acctBtn');if(b)b.style.display='none'}
 </script>
 </body>
 </html>
