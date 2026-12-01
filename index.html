@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>আল-আমিন প্রশ্নব্যাংক</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tiro+Bangla&family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday learning, calm and confident, a teacher's own shop
+   IDEA an exam hall at night: question papers printed white on black, a chalkboard
+   PICTURE a fanned stack of question papers in the hero, the top one sealed with a lock
+   COLOUR pure black ground, white ink, greys for depth; nothing else (person asked black + white)
+   TYPE Tiro Bangla for headings + Hind Siliguri for text
+   LAYOUT laptop: title left, paper stack right; phone: title, stack, buttons, then sections stacked */
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--mute:#a6a6a6;--line:#2a2a2a;--card:#0d0d0d;--card2:#161616}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Hind Siliguri",system-ui,sans-serif;overflow-x:clip}
+img,svg{max-width:100%}
+a{color:inherit}
+h1,h2,h3{font-family:"Tiro Bangla",serif;font-weight:400;line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(36px,6vw,64px)}
+h2{font-size:clamp(30px,4vw,44px)}
+h3{font-size:20px}
+p{margin:0}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(40px,6vw,88px) max(5vw,16px)}
+.band+.band{border-top:1px solid var(--line)}
+.mute{color:var(--mute)}
+.small{font-size:14px}
+.head{display:flex;justify-content:space-between;align-items:end;gap:16px 32px;flex-wrap:wrap;margin-bottom:28px}
+.head p{max-width:46ch}
+nav{position:sticky;top:0;z-index:20;background:rgba(0,0,0,.88);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;align-items:center;gap:8px 20px;padding:10px max(5vw,16px);flex-wrap:wrap}
+.logo{font-family:"Tiro Bangla",serif;font-size:22px;text-decoration:none;margin-right:auto}
+.links{display:flex;gap:4px 16px;flex-wrap:wrap}
+.links a{text-decoration:none;color:var(--mute);font-size:15px;padding:6px 0}
+.links a:hover,.links a:focus-visible{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:44px;padding:0 20px;border-radius:999px;border:1px solid var(--ink);background:var(--ink);color:#000;font:600 16px "Hind Siliguri",sans-serif;cursor:pointer;text-decoration:none;white-space:nowrap}
+.btn.ghost{background:transparent;color:var(--ink)}
+.btn:hover{opacity:.85}
+.btn:focus-visible,.tab:focus-visible,input:focus-visible,select:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:40px;align-items:center}
+.hero p.lead{font-size:19px;color:#d4d4d4;margin:20px 0 28px;max-width:40ch}
+.cta{display:flex;gap:12px;flex-wrap:wrap}
+.stats{display:flex;gap:32px;margin-top:36px;flex-wrap:wrap}
+.stats b{display:block;font-family:"Tiro Bangla",serif;font-size:34px;font-weight:400;line-height:1}
+.stats span{font-size:14px;color:var(--mute)}
+.stack{position:relative;height:min(460px,90vw);max-width:520px;width:100%;justify-self:center}
+.paper{position:absolute;inset:6% 12% 4% 12%;background:#0b0b0b;border:1px solid #3a3a3a;border-radius:6px;padding:22px 24px;box-shadow:0 30px 60px -30px rgba(255,255,255,.08)}
+.paper:nth-child(1){transform:rotate(-9deg) translate(-8%,2%);background:#070707}
+.paper:nth-child(2){transform:rotate(5deg) translate(7%,0)}
+.paper:nth-child(3){transform:rotate(-1deg);background:#111;border-color:#5a5a5a}
+.paper .t{font-family:"Tiro Bangla",serif;font-size:19px;text-align:center;border-bottom:1px solid #444;padding-bottom:10px;margin-bottom:12px}
+.paper .m{display:flex;justify-content:space-between;font-size:13px;color:var(--mute);margin-bottom:12px}
+.ln{height:9px;background:#2b2b2b;border-radius:4px;margin:11px 0}
+.ln.s{width:62%}.ln.q{width:84%}
+.seal{position:absolute;right:-6%;bottom:12%;width:120px;height:120px;border-radius:50%;background:var(--ink);color:#000;display:grid;place-items:center;text-align:center;font-weight:700;font-size:14px;line-height:1.2;transform:rotate(-12deg);box-shadow:0 0 0 8px #000,0 0 0 9px #444}
+.seal svg{display:block;margin:0 auto 4px}
+@media(prefers-reduced-motion:no-preference){.paper:nth-child(3){animation:lift 6s ease-in-out infinite}@keyframes lift{50%{transform:rotate(-1deg) translateY(-8px)}}}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tab{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid #444;background:transparent;color:var(--mute);font:500 16px "Hind Siliguri",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:#000;border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:20px;display:flex;flex-direction:column;gap:10px}
+.card .row{display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.tag{font-size:13px;border:1px solid #444;border-radius:999px;padding:2px 10px;color:#cfcfcf;white-space:nowrap}
+.card .acts{margin-top:auto;display:flex;gap:8px;flex-wrap:wrap;padding-top:6px}
+.card .btn{min-height:40px;padding:0 16px;font-size:15px}
+.lock{position:relative;overflow:hidden}
+.lock .blur{filter:blur(5px);user-select:none;color:#888;font-size:15px}
+.lock .price{font-family:"Tiro Bangla",serif;font-size:28px;white-space:nowrap}
+.lock.open .blur{filter:none;color:#ddd;user-select:auto}
+.lock .ok{display:none;color:#fff;font-weight:600}
+.lock.open .ok{display:inline}
+.lock.open .buy{display:none}
+.viewer{background:var(--card2);border:1px solid #333;border-radius:12px;padding:24px;margin-top:20px;display:none}
+.viewer.show{display:block}
+.viewer ol{margin:12px 0 0;padding-left:22px}
+.viewer li{margin:6px 0}
+.vids{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:20px}
+.vid .thumb{aspect-ratio:16/9;border-radius:10px;background:linear-gradient(135deg,#1c1c1c,#050505);border:1px solid var(--line);display:grid;place-items:center;position:relative;overflow:hidden}
+.vid .thumb .big{position:absolute;left:16px;bottom:8px;font-family:"Tiro Bangla",serif;font-size:56px;color:#1f1f1f;line-height:1}
+.play{width:64px;height:64px;border-radius:50%;background:var(--ink);display:grid;place-items:center}
+.vid h3{margin-top:12px;font-size:18px}
+.dur{position:absolute;right:10px;bottom:10px;background:#000;font-size:13px;padding:2px 8px;border-radius:4px}
+.about{display:grid;grid-template-columns:minmax(0,320px) minmax(0,1fr);gap:48px;align-items:start}
+.portrait{aspect-ratio:4/5;border-radius:12px;border:1px solid var(--line);background:#0a0a0a;overflow:hidden}
+.facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px;margin:24px 0}
+.facts div{border-top:1px solid #444;padding-top:10px}
+.facts b{display:block;font-weight:500}
+.certs{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:14px;margin-top:16px}
+.cert{border:1px solid #444;border-radius:10px;padding:18px;background:linear-gradient(#0e0e0e,#050505);position:relative}
+.cert::after{content:"";position:absolute;inset:6px;border:1px dashed #333;border-radius:6px;pointer-events:none}
+.cert .yr{font-size:13px;color:var(--mute)}
+.gal{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:12px;scrollbar-color:#444 #000}
+.gal figure{flex:0 0 min(78vw,340px);margin:0;scroll-snap-align:start}
+.gal .ph{aspect-ratio:4/3;border-radius:10px;border:1px solid var(--line);overflow:hidden;background:#0b0b0b}
+.gal figcaption{font-size:14px;color:var(--mute);margin-top:8px}
+.galnav{display:flex;gap:8px}
+.galnav button{width:44px;height:44px;border-radius:50%;border:1px solid #555;background:transparent;color:var(--ink);font-size:20px;cursor:pointer}
+.awards{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px}
+.award{display:grid;grid-template-columns:64px minmax(0,1fr);gap:14px;align-items:center;border:1px solid var(--line);border-radius:12px;padding:16px;background:var(--card)}
+.medal{width:64px;height:64px}
+.award .who{font-weight:700}
+footer{border-top:1px solid var(--line)}
+.foot{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px}
+.dlg{position:fixed;inset:0;background:rgba(0,0,0,.8);display:none;place-items:center;z-index:50;padding:16px}
+.dlg.show{display:grid}
+.box{width:min(440px,100%);background:#0c0c0c;border:1px solid #444;border-radius:14px;padding:24px;max-height:92vh;overflow:auto}
+.box label{display:block;font-size:14px;color:#ccc;margin:14px 0 6px}
+.box input{width:100%;min-height:46px;border-radius:8px;border:1px solid #555;background:#000;color:#fff;font:16px "Hind Siliguri",sans-serif;padding:0 12px}
+.pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+.pay button{min-height:48px;border-radius:8px;border:1px solid #555;background:#000;color:#ccc;font:600 15px "Hind Siliguri",sans-serif;cursor:pointer}
+.pay button[aria-pressed=true]{background:#fff;color:#000;border-color:#fff}
+.err{color:#ff9b9b;font-size:14px;min-height:20px;margin-top:8px}
+.note{font-size:13px;color:#8a8a8a;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#fff;color:#000;padding:12px 20px;border-radius:14px;width:max-content;text-align:center;font-weight:600;display:none;z-index:60;max-width:90vw}
+@media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.about{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px}}
+@media(max-width:600px){.links{display:none}.stack{height:360px}.seal{width:96px;height:96px;font-size:12px;right:0}.stats{gap:20px}}
+</style>
+</head>
+<body>
+<nav><div class="wrap">
+<a class="logo" href="#top">আল-আমিন প্রশ্নব্যাংক</a>
+<div class="links"><a href="#free">ফ্রি প্রশ্ন</a><a href="#premium">প্রিমিয়াম</a><a href="#videos">ভিডিও</a><a href="#about">পরিচিতি</a><a href="#gallery">গ্যালারি</a><a href="#awards">অ্যাওয়ার্ড</a></div>
+<a class="btn" href="#premium">প্রশ্ন কিনুন</a>
+</div></nav>
+
+<header class="band" id="top"><div class="wrap hero">
+<div>
+<h1>প্রতিটি বছরের প্রশ্ন, এক জায়গায়</h1>
+<p class="lead">বিগত বছরের বোর্ড প্রশ্ন বিনামূল্যে দেখুন। নিজের তৈরি সাজেশন ও মডেল টেস্ট পেমেন্ট করে আনলক করুন।</p>
+<div class="cta"><a class="btn" href="#free">ফ্রি প্রশ্ন দেখুন</a><a class="btn ghost" href="#premium">প্রিমিয়াম প্রশ্ন</a></div>
+<div class="stats"><div><b id="sFree">০</b><span>ফ্রি প্রশ্নপত্র</span></div><div><b id="sPrem">০</b><span>প্রিমিয়াম সেট</span></div><div><b id="sAw">০</b><span>পুরস্কারপ্রাপ্ত শিক্ষার্থী</span></div></div>
+</div>
+<div class="stack" aria-hidden="true">
+<div class="paper"><div class="t">বোর্ড পরীক্ষা ২০২৪</div><div class="ln"></div><div class="ln q"></div><div class="ln s"></div></div>
+<div class="paper"><div class="t">মডেল টেস্ট ০৩</div><div class="ln"></div><div class="ln s"></div><div class="ln q"></div></div>
+<div class="paper"><div class="t">সাজেশন প্রশ্ন ২০২৬</div><div class="m"><span>সময়: ৩ ঘণ্টা</span><span>পূর্ণমান: ১০০</span></div><div class="ln"></div><div class="ln q"></div><div class="ln s"></div><div class="ln"></div><div class="ln q"></div><div class="ln s"></div><div class="ln q"></div><div class="ln"></div><div class="ln s"></div>
+<div class="seal"><div><svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#000" stroke-width="2.2"><rect x="4" y="10" width="16" height="11" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>পেমেন্ট করে<br>আনলক</div></div></div>
+</div>
+</div></header>
+
+<section class="band" id="free"><div class="wrap">
+<div class="head"><div><h2>বছরভিত্তিক ফ্রি প্রশ্ন</h2></div><p class="mute">বছর বেছে নিন। সব প্রশ্নপত্র বিনামূল্যে পড়া যাবে।</p></div>
+<div class="tabs" role="tablist" id="yearTabs"></div>
+<div class="grid" id="freeGrid" style="margin-top:20px"></div>
+<div class="viewer" id="freeView"></div>
+</div></section>
+
+<section class="band" id="premium"><div class="wrap">
+<div class="head"><div><h2>প্রিমিয়াম প্রশ্ন</h2></div><p class="mute">আমার নিজের তৈরি সাজেশন ও মডেল টেস্ট। পেমেন্ট করলে সাথে সাথে খুলে যাবে।</p></div>
+<div class="grid" id="premGrid"></div>
+<div class="viewer" id="premView"></div>
+<p class="note">এটি ডেমো: পেমেন্ট আসলে কাটা হয় না। আনলক শুধু এই ব্রাউজারে মনে থাকে।</p>
+</div></section>
+
+<section class="band" id="videos"><div class="wrap">
+<div class="head"><div><h2>ভিডিও ক্লাস</h2></div><p class="mute">প্রশ্ন সমাধান ও পরীক্ষার কৌশল নিয়ে ছোট ছোট ক্লাস।</p></div>
+<div class="vids" id="vidGrid"></div>
+</div></section>
+
+<section class="band" id="about"><div class="wrap about">
+<div class="portrait"><svg viewBox="0 0 320 400" width="100%" height="100%" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="pg" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d1d1d"/><stop offset="1" stop-color="#050505"/></linearGradient></defs><rect width="320" height="400" fill="url(#pg)"/><circle cx="160" cy="150" r="62" fill="#2e2e2e"/><path d="M40 400c8-96 60-140 120-140s112 44 120 140z" fill="#2e2e2e"/><path d="M160 88a62 62 0 0 1 0 124" fill="#3a3a3a"/><text x="160" y="380" text-anchor="middle" fill="#777" font-size="15" font-family="Hind Siliguri">ছবি এখানে বসবে</text></svg></div>
+<div>
+<h2>আল-আমিন ইসলাম</h2>
+<p class="mute" style="margin-top:8px">শিক্ষক ও প্রশ্নপত্র প্রস্তুতকারী</p>
+<p style="margin-top:18px;max-width:62ch">দীর্ঘদিন ধরে শিক্ষার্থীদের পরীক্ষার প্রস্তুতিতে সাহায্য করছি। এখানে বিগত বছরের প্রশ্ন বিনামূল্যে দিচ্ছি, আর আমার বিশ্লেষণ থেকে তৈরি সাজেশন ও মডেল টেস্ট প্রিমিয়াম হিসেবে রাখছি।</p>
+<div class="facts"><div><b>বিষয়</b><span class="mute">গণিত, পদার্থবিজ্ঞান, ইংরেজি</span></div><div><b>শ্রেণি</b><span class="mute">এসএসসি ও এইচএসসি</span></div><div><b>যোগাযোগ</b><span class="mute">০১৭০০-০০০০০০</span></div></div>
+<h3>সার্টিফিকেশন</h3>
+<div class="certs" id="certGrid"></div>
+<p class="note">পরিচিতি, বিষয়, নম্বর ও সার্টিফিকেটগুলো নমুনা লেখা। আপনার আসল তথ্য দিলে বদলে দেব।</p>
+</div>
+</div></section>
+
+<section class="band" id="gallery"><div class="wrap">
+<div class="head"><div><h2>গ্যালারি</h2></div><div class="galnav"><button type="button" id="gPrev" aria-label="আগের ছবি">‹</button><button type="button" id="gNext" aria-label="পরের ছবি">›</button></div></div>
+<div class="tabs" role="tablist" id="galTabs"></div>
+<div class="gal" id="gal" style="margin-top:18px" tabindex="0"></div>
+</div></section>
+
+<section class="band" id="awards"><div class="wrap">
+<div class="head"><div><h2>শিক্ষার্থীদের অ্যাওয়ার্ড</h2></div><p class="mute">যারা ভালো ফল করেছে, তাদের সম্মাননা।</p></div>
+<div class="awards" id="awGrid"></div>
+<p class="note">শিক্ষার্থীদের নাম ও ফল নমুনা।</p>
+</div></section>
+
+<footer class="band"><div class="wrap foot">
+<div><h3>আল-আমিন প্রশ্নব্যাংক</h3><p class="mute small" style="margin-top:8px">বছরভিত্তিক ফ্রি প্রশ্ন ও প্রিমিয়াম সাজেশন।</p></div>
+<div><b>যোগাযোগ</b><p class="mute small">ফোন: ০১৭০০-০০০০০০<br>ইমেইল: info@example.com</p></div>
+<div><b>পেমেন্ট</b><p class="mute small">বিকাশ, নগদ, কার্ড (ডেমো)</p></div>
+</div></footer>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="box">
+<h3 id="dTitle">আনলক করুন</h3>
+<p class="mute small" id="dInfo" style="margin-top:6px"></p>
+<label>পেমেন্ট মাধ্যম</label>
+<div class="pay" id="payWays"><button type="button" aria-pressed="true" data-w="বিকাশ">বিকাশ</button><button type="button" aria-pressed="false" data-w="নগদ">নগদ</button><button type="button" aria-pressed="false" data-w="কার্ড">কার্ড</button></div>
+<label for="phone">মোবাইল নম্বর</label><input id="phone" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel">
+<label for="trx">ট্রানজেকশন আইডি</label><input id="trx" placeholder="যেমন 8N7A6D5C4B">
+<div class="err" id="dErr"></div>
+<div class="cta" style="margin-top:8px"><button class="btn" type="button" id="dPay">পেমেন্ট করুন</button><button class="btn ghost" type="button" id="dCancel">বাতিল</button></div>
+<p class="note">ডেমো: যেকোনো ১১ সংখ্যার নম্বর ও আইডি দিলেই আনলক হবে। আসল সাইটে পেমেন্ট গেটওয়ে যুক্ত হবে।</p>
+</div></div>
+<div class="toast" id="toast"></div>
+
+<script>
+{
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const $=id=>document.getElementById(id);
+const years=[2025,2024,2023,2022,2021];
+const boards=['ঢাকা বোর্ড','রাজশাহী বোর্ড','চট্টগ্রাম বোর্ড'];
+const subs=['গণিত','পদার্থবিজ্ঞান','ইংরেজি ১ম পত্র'];
+const free=[];years.forEach(y=>subs.forEach((s,i)=>free.push({y,s,b:boards[(i+y)%3],q:i===0?10:i===1?8:11})));
+const sampleQ={'গণিত':['x² − 5x + 6 = 0 সমীকরণটি সমাধান কর।','একটি বৃত্তের ব্যাসার্ধ ৭ সেমি হলে এর ক্ষেত্রফল নির্ণয় কর।','প্রমাণ কর যে, ত্রিভুজের তিন কোণের সমষ্টি দুই সমকোণ।'],'পদার্থবিজ্ঞান':['নিউটনের গতির দ্বিতীয় সূত্রটি লেখ ও ব্যাখ্যা কর।','১০ কেজি ভরের বস্তুর উপর ২০ নিউটন বল প্রয়োগে ত্বরণ কত?','প্রতিফলনের সূত্রগুলো লেখ।'],'ইংরেজি ১ম পত্র':['Read the passage and answer the questions.','Write a paragraph on "Digital Bangladesh".','Fill in the gaps with suitable words.']};
+const prem=[
+{id:'p1',t:'এসএসসি ২০২৬ গণিত সাজেশন',d:'অধ্যায়ভিত্তিক গুরুত্বপূর্ণ ৬০টি প্রশ্ন ও সমাধানের কৌশল',p:150,n:60},
+{id:'p2',t:'পদার্থবিজ্ঞান মডেল টেস্ট সেট',d:'বোর্ড মানের ৫টি পূর্ণাঙ্গ মডেল টেস্ট, উত্তরমালাসহ',p:200,n:5},
+{id:'p3',t:'ইংরেজি গ্রামার স্পেশাল',d:'সবচেয়ে বেশি আসা গ্রামার আইটেম ও প্র্যাকটিস শিট',p:120,n:40},
+{id:'p4',t:'এইচএসসি ২০২৬ ফাইনাল সাজেশন',d:'তিন বিষয়ের শেষ মুহূর্তের প্রস্তুতি প্যাক',p:300,n:3},
+{id:'p5',t:'সৃজনশীল প্রশ্ন ব্যাংক',d:'১০০টি বাছাই করা সৃজনশীল প্রশ্ন',p:250,n:100},
+{id:'p6',t:'টেস্ট পরীক্ষা প্রস্তুতি',d:'স্কুলের টেস্ট পরীক্ষার জন্য বাছাই প্রশ্ন',p:100,n:30}];
+const vids=[['গণিত: দ্বিঘাত সমীকরণ সহজে','১২:৪০'],['পদার্থ: বল ও গতি, বোর্ড প্রশ্ন সমাধান','১৮:০৫'],['ইংরেজি: প্যারাগ্রাফ লেখার কৌশল','০৯:৩২'],['পরীক্ষার হলে সময় ভাগ করার নিয়ম','০৭:১৫'],['২০২৪ বোর্ড প্রশ্ন বিশ্লেষণ','২২:৪৮'],['মডেল টেস্ট ০১ এর সমাধান','৩১:১০']];
+const certs=[['শিক্ষক প্রশিক্ষণ সনদ','জাতীয় শিক্ষক প্রশিক্ষণ কর্মসূচি','২০২২'],['প্রশ্ন প্রণয়ন কর্মশালা','শিক্ষা বোর্ড আয়োজিত','২০২৩'],['ডিজিটাল কনটেন্ট তৈরি','অনলাইন কোর্স','২০২৪'],['শ্রেষ্ঠ শিক্ষক সম্মাননা','উপজেলা পর্যায়','২০২৪']];
+const gals={'ক্লাসরুম':['গণিত ক্লাস','গ্রুপ স্টাডি','বোর্ডে সমাধান','প্র্যাকটিস সেশন','মডেল টেস্ট'],'অনুষ্ঠান':['বার্ষিক অনুষ্ঠান','বিদায় সংবর্ধনা','সেমিনার','অভিভাবক সভা'],'পুরস্কার বিতরণী':['প্রথম স্থান','সেরা ফলাফল','সনদ বিতরণ','সম্মাননা মঞ্চ','গ্রুপ ছবি']};
+const awards=[['রাফি আহমেদ','এসএসসি ২০২৫','জিপিএ ৫, গণিতে ১০০'],['নুসরাত জাহান','এসএসসি ২০২৫','জিপিএ ৫, বোর্ডে মেধাস্থান'],['তানভীর হাসান','এইচএসসি ২০২৪','জিপিএ ৫'],['সুমাইয়া আক্তার','এইচএসসি ২০২৪','পদার্থে সর্বোচ্চ নম্বর'],['আরিফ রহমান','এসএসসি ২০২৪','জিপিএ ৫'],['মিম খাতুন','এসএসসি ২০২৪','সেরা উন্নতি পুরস্কার']];
+let unlocked=[];try{unlocked=JSON.parse(localStorage.getItem('unlk')||'[]')}catch(e){}
+const save=()=>{try{localStorage.setItem('unlk',JSON.stringify(unlocked))}catch(e){}};
+$('sFree').textContent=bn(free.length);$('sPrem').textContent=bn(prem.length);$('sAw').textContent=bn(awards.length);
+let yr=years[0];
+const qList=s=>'<ol>'+(sampleQ[s]||[]).concat(['আরও প্রশ্ন আসল ফাইলে থাকবে।']).map(x=>'<li>'+x+'</li>').join('')+'</ol>';
+function drawYears(){$('yearTabs').innerHTML=years.map(y=>'<button class="tab" role="tab" aria-selected="'+(y===yr)+'" data-y="'+y+'">'+bn(y)+'</button>').join('');
+$('freeGrid').innerHTML=free.filter(f=>f.y===yr).map((f,i)=>'<div class="card"><div class="row"><span class="tag">'+bn(f.y)+'</span><span class="tag">ফ্রি</span></div><h3>'+f.s+'</h3><p class="mute small">'+f.b+' · '+bn(f.q)+'টি প্রশ্ন</p><div class="acts"><button class="btn ghost" data-v="'+f.s+'">প্রশ্ন দেখুন</button></div></div>').join('');$('freeView').classList.remove('show')}
+$('yearTabs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){yr=+b.dataset.y;drawYears()}});
+$('freeGrid').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=$('freeView');v.innerHTML='<div class="row" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>'+b.dataset.v+' · '+bn(yr)+'</h3><button class="btn ghost" id="closeFree">বন্ধ করুন</button></div>'+qList(b.dataset.v);v.classList.add('show');v.scrollIntoView({behavior:'smooth',block:'nearest'})});
+$('freeView').addEventListener('click',e=>{if(e.target.id==='closeFree')$('freeView').classList.remove('show')});
+function drawPrem(){$('premGrid').innerHTML=prem.map(p=>{const o=unlocked.includes(p.id);return '<div class="card lock'+(o?' open':'')+'"><div class="row"><span class="tag">'+(o?'আনলক হয়েছে':'লক করা')+'</span><span class="price">৳'+bn(p.p)+'</span></div><h3>'+p.t+'</h3><p class="mute small">'+p.d+'</p><p class="blur">১. প্রথম প্রশ্ন এখানে দেখা যাবে... ২. দ্বিতীয় প্রশ্ন...</p><div class="acts"><button class="btn buy" data-b="'+p.id+'">৳'+bn(p.p)+' দিয়ে আনলক</button>'+(o?'<button class="btn ghost" data-o="'+p.id+'">খুলুন</button>':'')+'</div></div>'}).join('')}
+let cur=null,way='বিকাশ';
+$('premGrid').addEventListener('click',e=>{const b=e.target.closest('[data-b]'),o=e.target.closest('[data-o]');
+if(b){cur=prem.find(p=>p.id===b.dataset.b);$('dInfo').textContent=cur.t+' · ৳'+bn(cur.p);$('dErr').textContent='';$('phone').value='';$('trx').value='';$('dlg').classList.add('show');$('phone').focus()}
+if(o){const p=prem.find(x=>x.id===o.dataset.o);const v=$('premView');v.innerHTML='<h3>'+p.t+'</h3><p class="mute small" style="margin-top:4px">'+bn(p.n)+'টি আইটেম · নমুনা দেখানো হচ্ছে</p>'+qList(p.t.includes('পদার্থ')?'পদার্থবিজ্ঞান':p.t.includes('ইংরেজি')?'ইংরেজি ১ম পত্র':'গণিত');v.classList.add('show');v.scrollIntoView({behavior:'smooth',block:'nearest'})}});
+$('payWays').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;way=b.dataset.w;[...$('payWays').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+const close=()=>$('dlg').classList.remove('show');
+$('dCancel').addEventListener('click',close);
+$('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')close()});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
+$('dPay').addEventListener('click',()=>{const ph=$('phone').value.trim(),t=$('trx').value.trim();
+if(!/^01\d{9}$/.test(ph)){$('dErr').textContent='সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (01 দিয়ে শুরু)।';return}
+if(t.length<6){$('dErr').textContent='ট্রানজেকশন আইডি দিন (কমপক্ষে ৬ অক্ষর)।';return}
+const b=$('dPay');b.textContent='যাচাই হচ্ছে...';b.disabled=true;
+setTimeout(()=>{b.textContent='পেমেন্ট করুন';b.disabled=false;if(!unlocked.includes(cur.id))unlocked.push(cur.id);save();drawPrem();close();toast(way+' পেমেন্ট সফল। "'+cur.t+'" আনলক হয়েছে।')},900)});
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
+$('vidGrid').innerHTML=vids.map((v,i)=>'<div class="vid"><div class="thumb"><span class="big">'+bn(i+1)+'</span><div class="play"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" fill="#000"/></svg></div><span class="dur">'+v[1]+'</span></div><h3>'+v[0]+'</h3></div>').join('');
+$('certGrid').innerHTML=certs.map(c=>'<div class="cert"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg><h3 style="margin-top:8px;font-size:18px">'+c[0]+'</h3><p class="mute small">'+c[1]+'</p><p class="yr">'+c[2]+'</p></div>').join('');
+let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+function scene(label,k){seed=k*97+13;let s='<svg viewBox="0 0 400 300" width="100%" height="100%" preserveAspectRatio="xMidYMid slice"><rect width="400" height="300" fill="#0b0b0b"/>';
+for(let i=0;i<5;i++){const x=rnd()*360,h=60+rnd()*120;s+='<rect x="'+x.toFixed(0)+'" y="'+(300-h).toFixed(0)+'" width="'+(40+rnd()*60).toFixed(0)+'" height="'+h.toFixed(0)+'" fill="'+['#151515','#1c1c1c','#232323'][i%3]+'"/>'}
+for(let i=0;i<3;i++){const x=70+i*120+rnd()*20;s+='<circle cx="'+x.toFixed(0)+'" cy="170" r="22" fill="#3a3a3a"/><path d="M'+(x-38).toFixed(0)+' 300c4-60 20-90 38-90s34 30 38 90z" fill="#3a3a3a"/>'}
+return s+'<text x="16" y="34" fill="#888" font-size="16" font-family="Hind Siliguri">'+label+'</text></svg>'}
+let gk=Object.keys(gals)[0];
+function drawGal(){$('galTabs').innerHTML=Object.keys(gals).map(k=>'<button class="tab" role="tab" aria-selected="'+(k===gk)+'" data-g="'+k+'">'+k+' ('+bn(gals[k].length)+')</button>').join('');
+$('gal').innerHTML=gals[gk].map((c,i)=>'<figure><div class="ph">'+scene(c,i+gk.length)+'</div><figcaption>'+c+'</figcaption></figure>').join('');$('gal').scrollTo({left:0})}
+$('galTabs').addEventListener('click',e=>{const b=e.target.closest('[data-g]');if(b){gk=b.dataset.g;drawGal()}});
+const step=d=>{const g=$('gal');g.scrollBy({left:d*(g.firstElementChild?g.firstElementChild.offsetWidth+14:300),behavior:'smooth'})};
+$('gPrev').addEventListener('click',()=>step(-1));$('gNext').addEventListener('click',()=>step(1));
+$('gal').addEventListener('keydown',e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)});
+const medal=i=>'<svg class="medal" viewBox="0 0 64 64"><path d="M20 2h10l6 20h-10zM44 2H34l-6 20h10z" fill="#555"/><circle cx="32" cy="40" r="20" fill="#fff"/><circle cx="32" cy="40" r="14" fill="none" stroke="#000" stroke-width="2"/><text x="32" y="46" text-anchor="middle" font-size="16" font-family="Tiro Bangla" fill="#000">'+bn(i+1)+'</text></svg>';
+$('awGrid').innerHTML=awards.map((a,i)=>'<div class="award">'+medal(i)+'<div><div class="who">'+a[0]+'</div><div class="mute small">'+a[1]+'</div><div class="small">'+a[2]+'</div></div></div>').join('');
+drawYears();drawPrem();drawGal();
+}
+</script>
+</body>
+</html>
