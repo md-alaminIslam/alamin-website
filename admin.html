@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>অ্যাডমিন · আল-আমিন প্রশ্নব্যাংক</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#000;--ink:#fff;--gold:#e9c46a;--mute:#a6a6a6;--line:#2a2a2a;--line2:#444;--card:#0d0d0d;--card2:#161616;--ok:#8fd19e;--err:#ff9b9b}
+[hidden]{display:none!important}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.6 "Hind Siliguri",system-ui,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px 60px}
+header{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:14px}
+h1{font-size:22px;margin:0}h2{font-size:19px;margin:28px 0 10px}
+.btn{display:inline-flex;align-items:center;gap:6px;min-height:40px;padding:0 16px;border-radius:10px;border:1px solid var(--gold);background:var(--gold);color:#000;font:600 15px "Hind Siliguri",sans-serif;cursor:pointer;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.btn.bad{background:transparent;color:var(--err);border-color:var(--err)}
+.btn:disabled{opacity:.5;cursor:default}
+.mute{color:var(--mute)}.small{font-size:14px}.err{color:var(--err);min-height:1.4em}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.tab{min-height:40px;padding:0 14px;border-radius:999px;border:1px solid var(--line2);background:transparent;color:var(--ink);font:500 15px "Hind Siliguri",sans-serif;cursor:pointer}
+.tab[aria-selected=true]{background:var(--ink);color:var(--bg)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;margin-top:10px}
+.order{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px 16px;align-items:start}
+.order b{font-size:17px}.kv{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14px;color:var(--mute)}.kv span b{color:var(--ink);font-size:14px;font-weight:600}
+.acts{display:flex;gap:8px;flex-wrap:wrap}
+.st{display:inline-block;padding:1px 10px;border-radius:999px;font-size:13px;border:1px solid var(--line2)}
+.st.approved{color:var(--ok);border-color:var(--ok)}.st.rejected{color:var(--err);border-color:var(--err)}.st.pending{color:var(--gold);border-color:var(--gold)}
+label{display:block;margin:12px 0 4px;font-weight:500}
+input,select,textarea{width:100%;min-height:42px;padding:8px 12px;border-radius:10px;border:1px solid var(--line2);background:var(--card2);color:var(--ink);font:400 16px "Hind Siliguri",sans-serif}
+textarea{min-height:260px;line-height:1.6}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.prev{background:var(--card2);border-radius:10px;padding:10px 16px;margin-top:10px}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;font-weight:600;display:none;z-index:9;max-width:90vw}
+@media(max-width:640px){.order{grid-template-columns:1fr}.row2{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><h1>অ্যাডমিন প্যানেল</h1><div class="acts"><span class="mute small" id="who"></span><button class="btn ghost" id="outBtn" hidden>লগআউট</button></div></header>
+
+<section id="login">
+<p style="margin-top:24px">অ্যাডমিনের Google একাউন্ট দিয়ে লগইন করুন।</p>
+<button class="btn" id="inBtn">Google দিয়ে লগইন</button>
+<p class="err" id="lErr"></p>
+</section>
+
+<section id="panel" hidden>
+<div class="tabs" role="tablist">
+<button class="tab" role="tab" data-t="pending" aria-selected="true">অপেক্ষমাণ অর্ডার <span id="nPend"></span></button>
+<button class="tab" role="tab" data-t="all" aria-selected="false">সব অর্ডার</button>
+<button class="tab" role="tab" data-t="grant" aria-selected="false">হাতে প্রশ্ন দিন</button>
+<button class="tab" role="tab" data-t="content" aria-selected="false">প্রশ্নের লেখা</button>
+</div>
+
+<div data-p="pending"><p class="mute small" style="margin-top:14px">বিকাশ অ্যাপে TrxID মিলিয়ে দেখুন। ঠিক থাকলে "অনুমোদন দিন" চাপুন, প্রশ্নটি ছাত্রের একাউন্টে সাথে সাথে খুলে যাবে।</p><div id="pendList"></div></div>
+<div data-p="all" hidden><div id="allList"></div></div>
+
+<div data-p="grant" hidden>
+<p class="mute small" style="margin-top:14px">কেউ হোয়াটসঅ্যাপে পেমেন্ট জানালে, বা কাউকে ফ্রি দিতে চাইলে: ছাত্রের একাউন্টের ইমেইল আর প্রশ্ন বেছে "দিন" চাপুন। ছাত্রকে আগে সাইটে একাউন্ট খুলতে হবে।</p>
+<div class="row2"><div><label for="gEmail">ছাত্রের ইমেইল</label><input id="gEmail" type="email" placeholder="student@example.com"></div>
+<div><label for="gPid">প্রশ্ন</label><select id="gPid"></select></div></div>
+<div class="acts" style="margin-top:12px"><button class="btn" id="gGo">দিন</button><button class="btn bad" id="gTake">ফিরিয়ে নিন</button></div>
+<p class="err" id="gErr"></p>
+</div>
+
+<div data-p="content" hidden>
+<p class="mute small" style="margin-top:14px">প্রতি লাইনে একটি প্রশ্ন লিখুন। সংরক্ষণ করলে শুধু যারা কিনেছে তারাই পড়তে পারবে।</p>
+<label for="cPid">প্রশ্ন সেট</label><select id="cPid"></select>
+<label for="cText">প্রশ্নগুলো (প্রতি লাইনে একটি)</label><textarea id="cText" spellcheck="false"></textarea>
+<label for="cNote">নিচে ছোট নোট (ঐচ্ছিক)</label><input id="cNote" placeholder="যেমন: সমাধান ভিডিও শীঘ্রই আসবে">
+<div class="acts" style="margin-top:12px"><button class="btn" id="cSave">সংরক্ষণ করুন</button><span class="mute small" id="cState"></span></div>
+<p class="err" id="cErr"></p>
+<b class="small">প্রিভিউ</b><div class="prev" id="cPrev"></div>
+</div>
+</section>
+</div>
+<div class="toast" id="toast"></div>
+
+<script type="module">
+const B='https://www.gstatic.com/firebasejs/13.4.0/';
+const cfg={apiKey:"AIzaSyDuIVtB2bxEy9l5NHM9pOc9l6ZgUkxfvvc",authDomain:"alamin-website.firebaseapp.com",projectId:"alamin-website",storageBucket:"alamin-website.firebasestorage.app",messagingSenderId:"869998696693",appId:"1:869998696693:web:aeb69ef49d2177fdf94dbc"};
+const [{initializeApp},A,F]=await Promise.all([import(B+'firebase-app.js'),import(B+'firebase-auth.js'),import(B+'firebase-firestore.js')]);
+const app=initializeApp(cfg),auth=A.getAuth(app),db=F.getFirestore(app);
+if(window.FB_EMU){A.connectAuthEmulator(auth,'http://127.0.0.1:9099',{disableWarnings:true});F.connectFirestoreEmulator(db,'127.0.0.1',8080);window.__fb={auth,A,F,db}}
+const $=id=>document.getElementById(id);
+const bn=n=>String(n).replace(/\d/g,d=>'০১২৩৪৫৬৭৮৯'[d]);
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
+const ST={pending:'অপেক্ষমাণ',approved:'অনুমোদিত',rejected:'বাতিল'};
+let prem=[],unsubs=[];
+async function loadPrem(){try{const h=await (await fetch('./index.html',{cache:'no-store'})).text();const m=h.match(/const prem=(\[.*?\]);\n/);prem=JSON.parse(m[1]).map(p=>({id:p.id,t:p.t,p:p.p}))}catch(e){console.warn(e);prem=[]}
+const opts=prem.map(p=>'<option value="'+p.id+'">'+esc(p.t)+' (৳'+bn(p.p)+')</option>').join('');$('gPid').innerHTML=opts;$('cPid').innerHTML=opts}
+const fmt=ts=>ts&&ts.toDate?ts.toDate().toLocaleString('bn-BD',{dateStyle:'medium',timeStyle:'short'}):'';
+function card(d,withActs){const o=d.data();return '<div class="card order"><div><b>'+esc(o.title)+'</b> <span class="mute">৳'+bn(o.amount)+'</span> <span class="st '+esc(o.status)+'">'+(ST[o.status]||esc(o.status))+'</span>'+
+'<div class="kv" style="margin-top:6px"><span>নাম: <b>'+esc(o.name)+'</b></span><span>মোবাইল: <b>'+esc(o.phone)+'</b></span><span>ইমেইল: <b>'+esc(o.email)+'</b></span></div>'+
+'<div class="kv"><span>বিকাশ থেকে: <b>'+esc(o.sender)+'</b></span><span>TrxID: <b>'+esc(o.trx)+'</b></span><span>'+fmt(o.created)+'</span></div></div>'+
+'<div class="acts">'+(withActs?'<button class="btn" data-ok="'+d.id+'">অনুমোদন দিন</button><button class="btn bad" data-no="'+d.id+'">বাতিল</button>':(o.status==='approved'?'<button class="btn bad" data-rev="'+d.id+'">ফিরিয়ে নিন</button>':''))+'</div></div>'}
+const cache={};
+function start(){
+unsubs.push(F.onSnapshot(F.query(F.collection(db,'orders'),F.orderBy('created','desc'),F.limit(200)),s=>{
+s.docs.forEach(d=>cache[d.id]=d.data());
+const pend=s.docs.filter(d=>d.data().status==='pending');
+$('nPend').textContent=pend.length?'('+bn(pend.length)+')':'';
+$('pendList').innerHTML=pend.length?pend.map(d=>card(d,true)).join(''):'<p class="mute" style="margin-top:14px">এখন কোনো অপেক্ষমাণ অর্ডার নেই।</p>';
+$('allList').innerHTML=s.docs.length?s.docs.map(d=>card(d,false)).join(''):'<p class="mute" style="margin-top:14px">এখনো কোনো অর্ডার আসেনি।</p>'},
+e=>{console.warn(e);$('pendList').innerHTML='<p class="err">অর্ডার পড়া যায়নি: '+esc(e.code||e.message)+'</p>'}))}
+async function decide(id,ok,btn){const o=cache[id];if(!o)return;btn.disabled=true;
+try{const b=F.writeBatch(db);if(ok)b.set(F.doc(db,'grants',o.uid),{items:F.arrayUnion(o.pid)},{merge:true});else if(o.status==='approved')b.set(F.doc(db,'grants',o.uid),{items:F.arrayRemove(o.pid)},{merge:true});
+b.update(F.doc(db,'orders',id),{status:ok?'approved':'rejected'});await b.commit();toast(ok?'অনুমোদন দেওয়া হয়েছে। ছাত্রের একাউন্টে প্রশ্ন খুলে গেছে।':'বাতিল করা হয়েছে।')}
+catch(e){console.warn(e);toast('সমস্যা: '+(e.code||e.message));btn.disabled=false}}
+document.addEventListener('click',e=>{const t=e.target.closest('[data-ok],[data-no],[data-rev]');if(!t)return;
+if(t.dataset.ok)decide(t.dataset.ok,true,t);else if(t.dataset.no){if(confirm('এই অর্ডার বাতিল করবেন?'))decide(t.dataset.no,false,t)}else if(confirm('এই ছাত্রের কাছ থেকে প্রশ্নটি ফিরিয়ে নেবেন?'))decide(t.dataset.rev,false,t)});
+document.querySelectorAll('[data-t]').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('[data-t]').forEach(x=>x.setAttribute('aria-selected',x===b));document.querySelectorAll('[data-p]').forEach(p=>p.hidden=p.dataset.p!==b.dataset.t);if(b.dataset.t==='content')loadContent()}));
+async function findUser(){const m=$('gEmail').value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(m)){$('gErr').textContent='সঠিক ইমেইল দিন।';return null}
+const s=await F.getDocs(F.query(F.collection(db,'users'),F.where('email','==',m)));if(s.empty){$('gErr').textContent='এই ইমেইলে কোনো ছাত্রের একাউন্ট পাওয়া যায়নি। ছাত্রকে আগে সাইটে একাউন্ট খুলতে বলুন।';return null}return s.docs[0]}
+async function grant(add){$('gErr').textContent='';try{const u=await findUser();if(!u)return;const pid=$('gPid').value;
+await F.setDoc(F.doc(db,'grants',u.id),{items:add?F.arrayUnion(pid):F.arrayRemove(pid)},{merge:true});toast((u.data().name||u.data().email)+': '+(add?'প্রশ্ন দেওয়া হয়েছে।':'প্রশ্ন ফিরিয়ে নেওয়া হয়েছে।'))}catch(e){console.warn(e);$('gErr').textContent='সমস্যা: '+(e.code||e.message)}}
+$('gGo').onclick=()=>grant(true);$('gTake').onclick=()=>grant(false);
+function build(){const lines=$('cText').value.split('\n').map(x=>x.trim()).filter(Boolean),note=$('cNote').value.trim();
+return '<ol>'+lines.map(l=>'<li>'+esc(l)+'</li>').join('')+'</ol>'+(note?'<p class="mute small">'+esc(note)+'</p>':'')}
+function prev(){$('cPrev').innerHTML=build()}
+$('cText').oninput=prev;$('cNote').oninput=prev;
+async function loadContent(){const pid=$('cPid').value;if(!pid)return;$('cErr').textContent='';$('cState').textContent='লোড হচ্ছে...';
+try{const d=await F.getDoc(F.doc(db,'premium',pid));if(d.exists()){const x=d.data();if(x.lines){$('cText').value=x.lines.join('\n');$('cNote').value=x.note||''}else{const t=document.createElement('div');t.innerHTML=x.html||'';$('cText').value=[...t.querySelectorAll('li')].map(l=>l.textContent).join('\n');$('cNote').value=[...t.querySelectorAll('p')].map(p=>p.textContent).join(' ')}$('cState').textContent='সংরক্ষিত লেখা লোড হয়েছে।'}
+else{$('cText').value='';$('cNote').value='';$('cState').textContent='এই সেটে এখনো কোনো লেখা নেই।'}prev()}catch(e){console.warn(e);$('cState').textContent='';$('cErr').textContent='সমস্যা: '+(e.code||e.message)}}
+$('cPid').onchange=loadContent;
+$('cSave').onclick=async()=>{const pid=$('cPid').value,lines=$('cText').value.split('\n').map(x=>x.trim()).filter(Boolean);if(!lines.length){$('cErr').textContent='অন্তত একটি প্রশ্ন লিখুন।';return}
+$('cSave').disabled=true;try{await F.setDoc(F.doc(db,'premium',pid),{html:build(),lines,note:$('cNote').value.trim(),updated:F.serverTimestamp()});$('cErr').textContent='';$('cState').textContent='সংরক্ষণ হয়েছে।';toast('সংরক্ষণ হয়েছে।')}catch(e){console.warn(e);$('cErr').textContent='সমস্যা: '+(e.code||e.message)}$('cSave').disabled=false};
+$('inBtn').onclick=async()=>{$('lErr').textContent='';try{await A.signInWithPopup(auth,new A.GoogleAuthProvider())}catch(e){$('lErr').textContent='লগইন হয়নি: '+(e.code||e.message)}};
+$('outBtn').onclick=()=>A.signOut(auth);
+A.onAuthStateChanged(auth,async u=>{unsubs.forEach(f=>f());unsubs=[];$('who').textContent=u?u.email:'';$('outBtn').hidden=!u;
+if(!u){$('login').hidden=false;$('panel').hidden=true;return}
+try{await F.getDocs(F.query(F.collection(db,'orders'),F.limit(1)))}catch(e){$('lErr').textContent='এই একাউন্টটি অ্যাডমিন নয়। অ্যাডমিনের Gmail দিয়ে লগইন করুন।';$('login').hidden=false;$('panel').hidden=true;return}
+$('login').hidden=true;$('panel').hidden=false;await loadPrem();start()});
+</script>
+</body>
+</html>
