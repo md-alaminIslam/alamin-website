@@ -151,6 +151,7 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .box{width:min(440px,100%);background:var(--card);border:1px solid var(--line2);border-radius:14px;padding:24px;max-height:92vh;overflow:auto}
 .box label{display:block;font-size:14px;color:var(--soft);margin:14px 0 6px}
 .box input{width:100%;min-height:46px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--ink);font:16px "Hind Siliguri",sans-serif;padding:0 12px}
+.bk{margin-top:14px;padding:12px 14px;border:1px solid var(--line2);border-radius:10px;background:var(--bg)}.bkn{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:4px}.bkn b{font-size:22px;letter-spacing:1px;color:var(--gold)}.bkn .btn{min-height:38px;padding:6px 14px}.steps{margin:12px 0 0;padding-left:20px;color:var(--soft);line-height:1.7}
 .pay{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
 .pay button{min-height:48px;border-radius:8px;border:1px solid var(--line2);background:var(--bg);color:var(--soft);font:600 15px "Hind Siliguri",sans-serif;cursor:pointer}
 .pay button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
@@ -172,7 +173,7 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 <div>
 <p class="hi">আসসালামু আলাইকুম, আমি আল-আমিন ইসলাম</p>
 <h1>প্রতিটি বছরের প্রশ্ন, এক জায়গায়</h1>
-<p class="lead">বিগত বছরের বোর্ড প্রশ্ন বিনামূল্যে দেখুন। নিজের তৈরি সাজেশন ও মডেল টেস্ট পেমেন্ট করে আনলক করুন।</p>
+<p class="lead">বিগত বছরের বোর্ড প্রশ্ন বিনামূল্যে দেখুন। নিজের তৈরি সাজেশন ও মডেল টেস্ট বিকাশে পেমেন্ট করে নিন।</p>
 <div class="cta"><a class="btn" href="#free">ফ্রি প্রশ্ন দেখুন</a><a class="btn ghost" href="#premium">প্রিমিয়াম প্রশ্ন</a></div>
 <div class="stats"><div><b data-n="1200" data-s="+">০</b><span>শিক্ষার্থী</span></div><div><b id="sFree">০</b><span>ফ্রি প্রশ্নপত্র</span></div><div><b id="sPrem">০</b><span>প্রিমিয়াম সেট</span></div><div><b data-n="8" data-s=" বছর">০</b><span>শিক্ষকতার অভিজ্ঞতা</span></div></div>
 <p class="note">শিক্ষার্থী ও অভিজ্ঞতার সংখ্যা নমুনা।</p>
@@ -193,10 +194,10 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </div></section>
 
 <section class="band" id="premium"><div class="wrap">
-<div class="head"><div><h2>প্রিমিয়াম প্রশ্ন</h2></div><p class="mute">আমার নিজের তৈরি সাজেশন ও মডেল টেস্ট। পেমেন্ট করলে সাথে সাথে খুলে যাবে।</p></div>
+<div class="head"><div><h2>প্রিমিয়াম প্রশ্ন</h2></div><p class="mute">আমার নিজের তৈরি সাজেশন ও মডেল টেস্ট। বিকাশে পেমেন্ট করে ট্রানজেকশন আইডি দিন, যাচাই করে হোয়াটসঅ্যাপে পাঠিয়ে দেব।</p></div>
 <div class="grid" id="premGrid"></div>
 <div class="viewer" id="premView"></div>
-<p class="note">এটি ডেমো: পেমেন্ট আসলে কাটা হয় না। আনলক শুধু এই ব্রাউজারে মনে থাকে।</p>
+<p class="note">পেমেন্ট: বিকাশ Send Money, নম্বর 01788266852 (পার্সোনাল)।</p>
 </div></section>
 
 <section class="band" id="videos"><div class="wrap">
@@ -237,7 +238,7 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 </div></section>
 
 <section class="band" id="faq"><div class="wrap faqw">
-<div><h2>সাধারণ প্রশ্নোত্তর</h2><p class="mute" style="margin-top:12px">পেমেন্ট ও আনলক নিয়ে যা সবাই জানতে চায়।</p></div>
+<div><h2>সাধারণ প্রশ্নোত্তর</h2><p class="mute" style="margin-top:12px">পেমেন্ট ও প্রশ্ন পাওয়া নিয়ে যা সবাই জানতে চায়।</p></div>
 <div id="faqList"></div>
 </div></section>
 
@@ -262,20 +263,20 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 <footer class="band"><div class="wrap foot">
 <div><h3>আল-আমিন প্রশ্নব্যাংক</h3><p class="mute small" style="margin-top:8px">বছরভিত্তিক ফ্রি প্রশ্ন ও প্রিমিয়াম সাজেশন।</p></div>
 <div><b>যোগাযোগ</b><p class="mute small">ফোন ও হোয়াটসঅ্যাপ: ০১৭০০-০০০০০০<br>ইমেইল: info@example.com</p></div>
-<div><b>পেমেন্ট</b><p class="mute small">বিকাশ, নগদ, কার্ড (ডেমো)</p></div>
+<div><b>পেমেন্ট</b><p class="mute small">বিকাশ (Send Money): 01788266852</p></div>
 <div><b>সোশ্যাল</b><p class="mute small"><a href="#">Facebook</a> · <a href="#">YouTube</a></p></div>
 </div></footer>
 
 <div class="dlg" id="dlg" role="dialog" aria-modal="true" aria-labelledby="dTitle"><div class="box">
-<h3 id="dTitle">আনলক করুন</h3>
+<h3 id="dTitle">বিকাশে পেমেন্ট</h3>
 <p class="mute small" id="dInfo" style="margin-top:6px"></p>
-<label>পেমেন্ট মাধ্যম</label>
-<div class="pay" id="payWays"><button type="button" aria-pressed="true" data-w="বিকাশ">বিকাশ</button><button type="button" aria-pressed="false" data-w="নগদ">নগদ</button><button type="button" aria-pressed="false" data-w="কার্ড">কার্ড</button></div>
-<label for="phone">মোবাইল নম্বর</label><input id="phone" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel">
-<label for="trx">ট্রানজেকশন আইডি</label><input id="trx" placeholder="যেমন 8N7A6D5C4B">
+<div class="bk"><span class="small mute">বিকাশ নম্বর (পার্সোনাল)</span><div class="bkn"><b id="bkNum">01788266852</b><button type="button" class="btn ghost" id="bkCopy">কপি</button></div></div>
+<ol class="steps small"><li>বিকাশ অ্যাপ খুলুন বা *247# ডায়াল করুন।</li><li><b>Send Money</b> বেছে নিন, উপরের নম্বরটি দিন।</li><li>টাকার পরিমাণ <b id="bkAmt"></b> দিন, রেফারেন্সে আপনার নাম লিখুন।</li><li>পিন দিয়ে পাঠান। মেসেজে আসা ট্রানজেকশন আইডি (TrxID) নিচে লিখুন।</li></ol>
+<label for="phone">যে বিকাশ নম্বর থেকে পাঠিয়েছেন</label><input id="phone" inputmode="numeric" placeholder="01XXXXXXXXX" autocomplete="tel">
+<label for="trx">ট্রানজেকশন আইডি (TrxID)</label><input id="trx" placeholder="যেমন 8N7A6D5C4B" autocapitalize="characters">
 <div class="err" id="dErr"></div>
-<div class="cta" style="margin-top:8px"><button class="btn" type="button" id="dPay">পেমেন্ট করুন</button><button class="btn ghost" type="button" id="dCancel">বাতিল</button></div>
-<p class="note">ডেমো: যেকোনো ১১ সংখ্যার নম্বর ও আইডি দিলেই আনলক হবে। আসল সাইটে পেমেন্ট গেটওয়ে যুক্ত হবে।</p>
+<div class="cta" style="margin-top:8px"><button class="btn" type="button" id="dPay">হোয়াটসঅ্যাপে পাঠান</button><button class="btn ghost" type="button" id="dCancel">বাতিল</button></div>
+<p class="note">পেমেন্ট যাচাই করে প্রশ্ন বা আনলক কোড হোয়াটসঅ্যাপে পাঠিয়ে দেওয়া হবে। সাধারণত কয়েক ঘণ্টার মধ্যে।</p>
 </div></div>
 <div class="toast" id="toast"></div>
 
@@ -299,8 +300,8 @@ const vids=[['গণিত: দ্বিঘাত সমীকরণ সহজ�
 const certs=[['শিক্ষক প্রশিক্ষণ সনদ','জাতীয় শিক্ষক প্রশিক্ষণ কর্মসূচি','২০২২'],['প্রশ্ন প্রণয়ন কর্মশালা','শিক্ষা বোর্ড আয়োজিত','২০২৩'],['ডিজিটাল কনটেন্ট তৈরি','অনলাইন কোর্স','২০২৪'],['শ্রেষ্ঠ শিক্ষক সম্মাননা','উপজেলা পর্যায়','২০২৪']];
 const gals={'ক্লাসরুম':['গণিত ক্লাস','গ্রুপ স্টাডি','বোর্ডে সমাধান','প্র্যাকটিস সেশন','মডেল টেস্ট'],'অনুষ্ঠান':['বার্ষিক অনুষ্ঠান','বিদায় সংবর্ধনা','সেমিনার','অভিভাবক সভা'],'পুরস্কার বিতরণী':['প্রথম স্থান','সেরা ফলাফল','সনদ বিতরণ','সম্মাননা মঞ্চ','গ্রুপ ছবি']};
 const awards=[['রাফি আহমেদ','এসএসসি ২০২৫','জিপিএ ৫, গণিতে ১০০'],['নুসরাত জাহান','এসএসসি ২০২৫','জিপিএ ৫, বোর্ডে মেধাস্থান'],['তানভীর হাসান','এইচএসসি ২০২৪','জিপিএ ৫'],['সুমাইয়া আক্তার','এইচএসসি ২০২৪','পদার্থে সর্বোচ্চ নম্বর'],['আরিফ রহমান','এসএসসি ২০২৪','জিপিএ ৫'],['মিম খাতুন','এসএসসি ২০২৪','সেরা উন্নতি পুরস্কার']];
-let unlocked=[];try{unlocked=JSON.parse(localStorage.getItem('unlk')||'[]')}catch(e){}
-const save=()=>{try{localStorage.setItem('unlk',JSON.stringify(unlocked))}catch(e){}};
+try{localStorage.removeItem('unlk')}catch(e){}
+const BK='01788266852';
 $('sFree').textContent=bn(free.length);$('sPrem').textContent=bn(prem.length);
 let yr=years[0];
 const qList=s=>'<ol>'+(sampleQ[s]||[]).concat(['আরও প্রশ্ন আসল ফাইলে থাকবে।']).map(x=>'<li>'+x+'</li>').join('')+'</ol>';
@@ -309,21 +310,21 @@ $('freeGrid').innerHTML=free.filter(f=>f.y===yr).map((f,i)=>'<div class="card"><
 $('yearTabs').addEventListener('click',e=>{const b=e.target.closest('[data-y]');if(b){yr=+b.dataset.y;drawYears()}});
 $('freeGrid').addEventListener('click',e=>{const b=e.target.closest('[data-v]');if(!b)return;const v=$('freeView');v.innerHTML='<div class="row" style="display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap"><h3>'+b.dataset.v+' · '+bn(yr)+'</h3><button class="btn ghost" id="closeFree">বন্ধ করুন</button></div>'+qList(b.dataset.v);v.classList.add('show');v.scrollIntoView({behavior:'smooth',block:'nearest'})});
 $('freeView').addEventListener('click',e=>{if(e.target.id==='closeFree')$('freeView').classList.remove('show')});
-function drawPrem(){$('premGrid').innerHTML=prem.map(p=>{const o=unlocked.includes(p.id);return '<div class="card lock'+(o?' open':'')+'"><div class="row"><span class="tag">'+(o?'আনলক হয়েছে':'লক করা')+'</span><span class="price">৳'+bn(p.p)+'</span></div><h3>'+p.t+'</h3><p class="mute small">'+p.d+'</p><p class="blur">১. প্রথম প্রশ্ন এখানে দেখা যাবে... ২. দ্বিতীয় প্রশ্ন...</p><div class="acts"><button class="btn buy" data-b="'+p.id+'">৳'+bn(p.p)+' দিয়ে আনলক</button>'+(o?'<button class="btn ghost" data-o="'+p.id+'">খুলুন</button>':'')+'</div></div>'}).join('')}
-let cur=null,way='বিকাশ';
-$('premGrid').addEventListener('click',e=>{const b=e.target.closest('[data-b]'),o=e.target.closest('[data-o]');
-if(b){cur=prem.find(p=>p.id===b.dataset.b);$('dInfo').textContent=cur.t+' · ৳'+bn(cur.p);$('dErr').textContent='';$('phone').value='';$('trx').value='';$('dlg').classList.add('show');$('phone').focus()}
-if(o){const p=prem.find(x=>x.id===o.dataset.o);const v=$('premView');v.innerHTML='<h3>'+p.t+'</h3><p class="mute small" style="margin-top:4px">'+bn(p.n)+'টি আইটেম · নমুনা দেখানো হচ্ছে</p>'+qList(p.t.includes('পদার্থ')?'পদার্থবিজ্ঞান':p.t.includes('ইংরেজি')?'ইংরেজি ১ম পত্র':'গণিত');v.classList.add('show');v.scrollIntoView({behavior:'smooth',block:'nearest'})}});
-$('payWays').addEventListener('click',e=>{const b=e.target.closest('[data-w]');if(!b)return;way=b.dataset.w;[...$('payWays').children].forEach(x=>x.setAttribute('aria-pressed',x===b))});
+function drawPrem(){$('premGrid').innerHTML=prem.map(p=>{return '<div class="card lock"><div class="row"><span class="tag">লক করা</span><span class="price">৳'+bn(p.p)+'</span></div><h3>'+p.t+'</h3><p class="mute small">'+p.d+'</p><p class="blur">১. প্রথম প্রশ্ন এখানে দেখা যাবে... ২. দ্বিতীয় প্রশ্ন...</p><div class="acts"><button class="btn buy" data-b="'+p.id+'">৳'+bn(p.p)+' দিয়ে কিনুন</button></div></div>'}).join('')}
+let cur=null;
+$('premGrid').addEventListener('click',e=>{const b=e.target.closest('[data-b]');if(!b)return;
+cur=prem.find(p=>p.id===b.dataset.b);$('dInfo').textContent=cur.t+' · ৳'+bn(cur.p);$('bkAmt').textContent='৳'+bn(cur.p);$('dErr').textContent='';$('phone').value='';$('trx').value='';$('dlg').classList.add('show');$('phone').focus()});
+$('bkCopy').addEventListener('click',()=>{const ok=()=>toast('বিকাশ নম্বর কপি হয়েছে');if(navigator.clipboard)navigator.clipboard.writeText(BK).then(ok,()=>toast('নম্বর: '+BK));else toast('নম্বর: '+BK)});
 const close=()=>$('dlg').classList.remove('show');
 $('dCancel').addEventListener('click',close);
 $('dlg').addEventListener('click',e=>{if(e.target.id==='dlg')close()});
 document.addEventListener('keydown',e=>{if(e.key==='Escape')close()});
-$('dPay').addEventListener('click',()=>{const ph=$('phone').value.trim(),t=$('trx').value.trim();
-if(!/^01\d{9}$/.test(ph)){$('dErr').textContent='সঠিক ১১ সংখ্যার মোবাইল নম্বর দিন (01 দিয়ে শুরু)।';return}
-if(t.length<6){$('dErr').textContent='ট্রানজেকশন আইডি দিন (কমপক্ষে ৬ অক্ষর)।';return}
-const b=$('dPay');b.textContent='যাচাই হচ্ছে...';b.disabled=true;
-setTimeout(()=>{b.textContent='পেমেন্ট করুন';b.disabled=false;if(!unlocked.includes(cur.id))unlocked.push(cur.id);save();drawPrem();close();toast(way+' পেমেন্ট সফল। "'+cur.t+'" আনলক হয়েছে।')},900)});
+$('dPay').addEventListener('click',()=>{const ph=$('phone').value.trim(),t=$('trx').value.trim().toUpperCase();
+if(!/^01\d{9}$/.test(ph)){$('dErr').textContent='সঠিক ১১ সংখ্যার বিকাশ নম্বর দিন (01 দিয়ে শুরু)।';return}
+if(!/^[A-Z0-9]{8,12}$/.test(t)){$('dErr').textContent='সঠিক ট্রানজেকশন আইডি দিন (৮-১২ অক্ষর, শুধু ইংরেজি অক্ষর ও সংখ্যা)।';return}
+const msg='আসসালামু আলাইকুম। আমি বিকাশে পেমেন্ট করেছি।\nপ্রশ্ন: '+cur.t+'\nটাকা: '+cur.p+'\nযে নম্বর থেকে: '+ph+'\nTrxID: '+t;
+window.open('https://wa.me/88'+BK+'?text='+encodeURIComponent(msg),'_blank');
+close();toast('ধন্যবাদ! পেমেন্ট যাচাই করে হোয়াটসঅ্যাপে প্রশ্ন পাঠিয়ে দেওয়া হবে।')});
 function toast(m){const t=$('toast');t.textContent=m;t.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>t.style.display='none',3200)}
 $('vidGrid').innerHTML=vids.map((v,i)=>'<div class="vid"><div class="thumb"><span class="big">'+bn(i+1)+'</span><div class="play"><svg width="24" height="24" viewBox="0 0 24 24"><path d="M8 5v14l11-7z" style="fill:var(--bg)"/></svg></div><span class="dur">'+v[1]+'</span></div><h3>'+v[0]+'</h3></div>').join('');
 $('certGrid').innerHTML=certs.map(c=>'<div class="cert"><svg width="30" height="30" viewBox="0 0 24 24" fill="none" style="stroke:var(--ink)" stroke-width="1.6"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></svg><h3 style="margin-top:8px;font-size:18px">'+c[0]+'</h3><p class="mute small">'+c[1]+'</p><p class="yr">'+c[2]+'</p></div>').join('');
@@ -343,7 +344,7 @@ const medal=i=>'<svg class="medal" viewBox="0 0 64 64"><path d="M20 2h10l6 20h-1
 $('awGrid').innerHTML=awards.map((a,i)=>'<div class="award">'+medal(i)+'<div><div class="who">'+a[0]+'</div><div class="mute small">'+a[1]+'</div><div class="small">'+a[2]+'</div></div></div>').join('');
 const revs=[['এসএসসি পরীক্ষার্থী','সাজেশনের প্রায় সব প্রশ্ন কমন পেয়েছি। গণিতের সমাধানের কৌশলগুলো খুব কাজে লেগেছে।'],['অভিভাবক','ছেলের প্রস্তুতি নিয়ে চিন্তায় ছিলাম। মডেল টেস্টগুলো দিয়ে ও অনেক আত্মবিশ্বাস পেয়েছে।'],['এইচএসসি পরীক্ষার্থী','বিগত বছরের প্রশ্ন এক জায়গায় পেয়ে অনেক সময় বেঁচেছে। ভিডিও ক্লাসগুলোও সহজ ভাষায়।']];
 $('revGrid').innerHTML=revs.map((r,i)=>'<div class="rev rv"><div class="stars" aria-label="৫ এর মধ্যে ৫">★★★★★</div><p>'+r[1]+'</p><div class="who"><span class="av">'+'রনশ'[i]+'</span><span class="mute small">'+r[0]+'</span></div></div>').join('');
-const faqs=[['পেমেন্ট কীভাবে করব?','বিকাশ, নগদ বা কার্ড দিয়ে। প্রশ্নের কার্ডে আনলক বাটনে চাপলে পেমেন্টের ধাপ দেখাবে।'],['পেমেন্টের পর কতক্ষণে প্রশ্ন খুলবে?','পেমেন্ট সফল হলে সাথে সাথে খুলে যাবে, আলাদা করে অপেক্ষা করতে হবে না।'],['একবার কিনলে কতদিন দেখা যাবে?','যে ডিভাইস থেকে কিনেছেন, সেখান থেকে যতবার খুশি দেখতে পারবেন।'],['ফ্রি প্রশ্নের জন্য কি একাউন্ট লাগবে?','না, বছরভিত্তিক ফ্রি প্রশ্ন কোনো রেজিস্ট্রেশন ছাড়াই পড়া যায়।'],['কোনো সমস্যা হলে কাকে জানাব?','নিচের ফর্মে বা হোয়াটসঅ্যাপে মেসেজ দিন।']];
+const faqs=[['পেমেন্ট কীভাবে করব?','বিকাশ Send Money দিয়ে 01788266852 নম্বরে। প্রশ্নের কার্ডে "কিনুন" বাটনে চাপলে সব ধাপ দেখাবে।'],['পেমেন্টের পর প্রশ্ন কীভাবে পাব?','ট্রানজেকশন আইডি দিয়ে হোয়াটসঅ্যাপে পাঠান। পেমেন্ট যাচাই করে প্রশ্ন বা আনলক কোড হোয়াটসঅ্যাপে পাঠিয়ে দেওয়া হবে, সাধারণত কয়েক ঘণ্টার মধ্যে।'],['অন্য কোনো মাধ্যমে দেওয়া যাবে?','এখন শুধু বিকাশ Send Money নেওয়া হয়।'],['ফ্রি প্রশ্নের জন্য কি একাউন্ট লাগবে?','না, বছরভিত্তিক ফ্রি প্রশ্ন কোনো রেজিস্ট্রেশন ছাড়াই পড়া যায়।'],['কোনো সমস্যা হলে কাকে জানাব?','নিচের ফর্মে বা হোয়াটসঅ্যাপে মেসেজ দিন।']];
 $('faqList').innerHTML=faqs.map((f,i)=>'<details'+(i===0?' open':'')+'><summary>'+f[0]+'</summary><p>'+f[1]+'</p></details>').join('');
 $('aboutPhoto').src=$('mePhoto').src;
 $('cform').addEventListener('submit',e=>{e.preventDefault();const n=$('cName').value.trim(),ph=$('cPhone').value.trim(),m=$('cMsg').value.trim();
