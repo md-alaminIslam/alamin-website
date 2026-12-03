@@ -160,7 +160,7 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .note{font-size:13px;color:var(--mute);margin-top:10px}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:14px;width:max-content;text-align:center;font-weight:600;display:none;z-index:60;max-width:90vw}
 @media(max-width:860px){.hero{grid-template-columns:minmax(0,1fr)}.about,.faqw,.contact{grid-template-columns:minmax(0,1fr)}.portrait{max-width:300px}}
-@media(max-width:600px){.links{display:none}.stack{height:360px}.seal{width:96px;height:96px;font-size:12px;right:0}.stats{gap:20px}}
+@media(max-width:600px){.stack{height:360px}.seal{width:96px;height:96px;font-size:12px;right:0}.stats{gap:20px}}
 [hidden]{display:none!important}
 .exp{list-style:none;padding:0;margin:14px 0 0;display:flex;flex-wrap:wrap;gap:8px}
 .exp li{border:1px solid var(--line2);border-radius:999px;padding:6px 14px;font-size:15px;background:var(--card)}
@@ -172,13 +172,22 @@ textarea:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
 .awp img{width:100%;height:100%;object-fit:cover;display:block}
 .awmore{grid-column:1/-1;justify-self:start;margin-top:6px}
 .logo img{height:34px;width:auto;border-radius:6px;vertical-align:middle;margin-right:10px}
+.mbtn{display:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line2);background:transparent;color:var(--ink);cursor:pointer;place-items:center;padding:0}
+.mbtn span,.mbtn span:before,.mbtn span:after{display:block;width:20px;height:2px;background:currentColor;border-radius:2px;position:relative;transition:transform .2s}
+.mbtn span:before,.mbtn span:after{content:"";position:absolute;left:0}
+.mbtn span:before{top:-6px}.mbtn span:after{top:6px}
+nav.open .mbtn span{background:transparent}nav.open .mbtn span:before{transform:translateY(6px) rotate(45deg)}nav.open .mbtn span:after{transform:translateY(-6px) rotate(-45deg)}
+.links .mbuy{display:none}
+@media(max-width:1100px){.mbtn{display:grid}nav .wrap{flex-wrap:nowrap}.links{display:none;order:9;position:absolute;left:0;right:0;top:100%;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px max(5vw,16px) 16px;max-height:calc(100vh - 70px);overflow:auto}nav.open .links{display:flex}.links a{font-size:17px;padding:12px 0;border-bottom:1px solid var(--line)}.links a:last-child{border-bottom:0}}
+@media(max-width:600px){.nbuy{display:none!important}.links .mbuy{display:block;color:var(--ink);font-weight:600}.logo{font-size:19px}.logo img{height:30px;margin-right:8px}nav .btn{min-height:40px;padding:0 14px;font-size:15px}}
+@media(max-width:360px){.logo{font-size:17px}}
 </style>
 </head>
 <body>
 <nav><div class="wrap">
 <a class="logo" href="#top"><img src="img/logo.jpg" alt="" onerror="this.remove()">Mr PhyChem</a>
-<div class="links"><a href="#free">Free Papers</a><a href="#premium">Premium</a><a href="#videos">Videos</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#awards">Awards</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></div>
-<button class="btn ghost" type="button" id="acctBtn">Log in</button><a class="btn" href="#premium">Buy Questions</a>
+<div class="links" id="navLinks"><a href="#free">Free Papers</a><a href="#premium">Premium</a><a href="#videos">Videos</a><a href="#about">About</a><a href="#gallery">Gallery</a><a href="#awards">Awards</a><a href="#faq">FAQ</a><a href="#contact">Contact</a><a class="mbuy" href="#premium">Buy Questions</a></div>
+<button class="btn ghost" type="button" id="acctBtn">Log in</button><a class="btn nbuy" href="#premium">Buy Questions</a><button class="mbtn" type="button" id="menuBtn" aria-label="Open menu" aria-expanded="false" aria-controls="navLinks"><span></span></button>
 </div></nav>
 
 <header class="band" id="top"><div class="wrap hero">
@@ -490,5 +499,6 @@ ACC.order=async(p,sender,trx)=>{const u=ACC.user;await F.addDoc(F.collection(db,
 ACC.ready=true;btn();
 }catch(e){console.warn('account mode off',e);const b=$('acctBtn');if(b)b.style.display='none'}
 </script>
+<script>(function(){var n=document.querySelector('nav'),b=document.getElementById('menuBtn');if(!n||!b)return;function set(o){n.classList.toggle('open',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Close menu':'Open menu')}b.addEventListener('click',function(){set(!n.classList.contains('open'))});document.getElementById('navLinks').addEventListener('click',function(e){if(e.target.closest('a'))set(false)});document.addEventListener('keydown',function(e){if(e.key==='Escape')set(false)});document.addEventListener('click',function(e){if(!n.contains(e.target))set(false)})})();</script>
 </body>
 </html>
